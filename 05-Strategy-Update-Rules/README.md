@@ -4,10 +4,11 @@ How individuals change strategy in social settings, and how these rules connect 
 
 ## Topics
 
-- [ ] Imitation dynamics
+- [ ] Imitation dynamics and pairwise proportional imitation
 - [ ] The pairwise Fermi rule and selection strength
 - [ ] From the Fermi rule to the replicator equation
-- [ ] Best-response dynamics
+- [ ] Aspiration dynamics
+- [ ] Best-response dynamics and fictitious play
 - [ ] Bounded rationality in population models
 
 Status: planned

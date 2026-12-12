@@ -10,5 +10,6 @@ The central equation of evolutionary game theory and a complete analysis of two-
 - [ ] Full analysis of 2x2 games: Prisoner's Dilemma, Chicken, Stag Hunt, Trivial
 - [ ] Dilemma strength parameters Dg and Dr
 - [ ] Three strategies: Rock-Paper-Scissors and cycles
+- [ ] Replicator dynamics with time delay
 
 Status: planned

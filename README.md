@@ -1,14 +1,14 @@
 # Evolutionary Game Theory From Scratch
 
-A structured, from-the-ground-up study of evolutionary game theory (EGT), built toward research on how human behaviour and infectious disease spread shape each other. The path starts with differential equations and classical game theory, moves through replicator dynamics, evolutionary stability and social dilemmas, and ends with behaviour-epidemic models: vaccination games and quarantine and isolation policies.
+A structured, from-the-ground-up study of evolutionary game theory (EGT), built toward original research. The path starts with differential equations and classical game theory, moves through replicator dynamics, evolutionary stability and strategy update rules, and continues to social dilemmas, structured populations, optional and multi-player games, and learning agents.
 
 Every module pairs the mathematics, derived step by step, with Python simulations that reproduce the results numerically, so that each idea can be checked rather than taken on trust.
 
 ## Goals
 
 - Build a rigorous understanding of EGT, from first principles to current research models.
-- Implement every core model from scratch in Python: replicator dynamics, imitation dynamics, multi-agent simulations and coupled epidemic-game models.
-- Reproduce key results from the literature on vaccination and quarantine games.
+- Implement every core model from scratch in Python: replicator dynamics, imitation and aspiration dynamics, stochastic finite-population processes, games on networks and learning agents.
+- Reproduce key results from the literature on social dilemmas and the evolution of cooperation.
 - Develop original research questions and paper-ready analyses from this foundation.
 
 ## Roadmap
@@ -18,13 +18,13 @@ Every module pairs the mathematics, derived step by step, with Python simulation
 | 01 | Mathematical Foundations | Growth models, equilibria, linear stability, phase portraits, Jacobian and eigenvalues | Planned |
 | 02 | Classical Game Theory | Payoff matrices, dominance, Nash equilibrium, mixed strategies, social dilemmas | Planned |
 | 03 | Evolutionarily Stable Strategies | From rational players to populations, ESS conditions, Hawk-Dove game | Planned |
-| 04 | Replicator Dynamics | Replicator equation, folk theorem, full analysis of 2x2 games, Rock-Paper-Scissors | Planned |
-| 05 | Strategy Update Rules | Imitation dynamics, pairwise Fermi rule, selection strength, best-response dynamics | Planned |
-| 06 | Finite Populations and Networks | Moran process, fixation probability, games on graphs, multi-agent simulation | Planned |
-| 07 | Social Dilemmas and Reciprocity | Five rules for cooperation, dilemma strength, public goods game, social efficiency deficit | Planned |
-| 08 | Mathematical Epidemiology | SIR, SIS and SEIR models, basic reproduction number, final epidemic size, herd immunity | Planned |
-| 09 | Vaccination Games | Vaccination dilemma, effectiveness and efficiency models, risk-assessment update rules | Planned |
-| 10 | Quarantine and Isolation Games | SVEIJR model, quarantine versus isolation, joint policies, parameter sweeps | Planned |
+| 04 | Replicator Dynamics | Replicator equation, folk theorem, full analysis of 2x2 games, Rock-Paper-Scissors, time delay | Planned |
+| 05 | Strategy Update Rules | Imitation dynamics, pairwise Fermi rule, aspiration dynamics, best-response dynamics | Planned |
+| 06 | Finite Populations | Moran process, fixation probability, stochastic evolutionary dynamics | Planned |
+| 07 | Social Dilemmas and Reciprocity | Five rules for cooperation, equivalent payoff matrices, dilemma strength, social efficiency deficit | Planned |
+| 08 | Evolutionary Graph Theory and Spatial Games | Games on lattices and networks, network reciprocity, multi-agent simulation | Planned |
+| 09 | Optional and Multi-Player Games | Loner strategy, public goods game, Snowdrift and other multi-player dilemmas, nonlinear payoffs | Planned |
+| 10 | Learning Dynamics and AI Agents | Selection-mutation, Hedge and EXP3 as discrete replicator dynamics, reinforcement learning agents | Planned |
 | 11 | Research Projects | Reproductions of published models, extensions and original research questions | Planned |
 
 ## Repository Structure
@@ -36,11 +36,11 @@ Evolutionary-Game-Theory-From-Scratch/
 ├── 03-Evolutionarily-Stable-Strategies/
 ├── 04-Replicator-Dynamics/
 ├── 05-Strategy-Update-Rules/
-├── 06-Finite-Populations-and-Networks/
+├── 06-Finite-Populations/
 ├── 07-Social-Dilemmas-and-Reciprocity/
-├── 08-Mathematical-Epidemiology/
-├── 09-Vaccination-Games/
-├── 10-Quarantine-and-Isolation-Games/
+├── 08-Evolutionary-Graph-Theory-and-Spatial-Games/
+├── 09-Optional-and-Multi-Player-Games/
+├── 10-Learning-Dynamics-and-AI-Agents/
 ├── 11-Research-Projects/
 ├── requirements.txt
 └── README.md
