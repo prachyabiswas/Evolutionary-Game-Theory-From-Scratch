@@ -16,7 +16,7 @@ Every module pairs the mathematics, derived step by step, with Python simulation
 
 | Module | Topic | Main contents | Status |
 |---|---|---|---|
-| 01 | Mathematical Foundations | Growth models, equilibria, linear stability, phase portraits, Jacobian and eigenvalues | Planned |
+| 01 | [Mathematical Foundations](01-Mathematical-Foundations) | Growth models, stability, Jacobians, Lyapunov functions, Hopf bifurcation, delay equations, discrete maps, Markov chains, learning dynamics | Complete |
 | 02 | Classical Game Theory | Payoff matrices, dominance, Nash equilibrium, mixed strategies, social dilemmas | Planned |
 | 03 | Evolutionarily Stable Strategies | From rational players to populations, ESS conditions, Hawk-Dove game | Planned |
 | 04 | Replicator Dynamics | Replicator equation, folk theorem, full analysis of 2x2 games, Rock-Paper-Scissors, time delay | Planned |
@@ -49,11 +49,14 @@ Evolutionary-Game-Theory-From-Scratch/
 
 Each module is organised in the same way as it is filled in:
 
-- `README.md`: the module's scope and topic list
-- `notes.md`: theory, derivations and worked examples
-- `notebooks/`: Jupyter notebooks with simulations and figures
+- `README.md`: the module's scope, contents and topic list
+- `notes/`: theory, derivations and worked examples, one file per chapter
 - `src/`: reusable Python code for the module's models
+- `tests/`: automated checks of the analytical results in the notes
+- `scripts/` and `figures/`: the code that draws every figure, and the figures
+- `notebooks/`: Jupyter notebooks for interactive exploration, where useful
 - `exercises.md`: practice problems with full solutions
+- `references.md`: sources with DOIs
 
 ## Getting Started
 
