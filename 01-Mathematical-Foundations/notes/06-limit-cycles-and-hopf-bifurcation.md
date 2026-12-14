@@ -95,7 +95,10 @@ Tilman, Plotkin & Akçay (2020, paper 38) let the environment have its own dynam
 
 ```math
 J = \begin{pmatrix} x^\ast(1-x^\ast)\,g_x & x^\ast(1-x^\ast)\,g_n \\ \varepsilon & -\varepsilon \end{pmatrix},
-\qquad \operatorname{tr}J = x^\ast(1-x^\ast)\,g_x - \varepsilon, \qquad \det J = -\varepsilon\,x^\ast(1-x^\ast)\,G'(x^\ast),
+```
+
+```math
+\operatorname{tr}J = x^\ast(1-x^\ast)\,g_x - \varepsilon, \qquad \det J = -\varepsilon\,x^\ast(1-x^\ast)\,G'(x^\ast),
 ```
 
 where $G'(x^\ast) = g_x + g_n$. A rest point with $G'(x^\ast) > 0$ has $\det J < 0$ and is a saddle. A rest point with $G'(x^\ast) < 0$ has $\det J > 0$, and its stability is decided by the trace (Section 3.2):

@@ -162,7 +162,11 @@ These are the **zero-determinant (ZD) strategies**. Two families stand out.
 **Equalizers** ($\alpha = 0$) fix the co-player's score. Solving the four equations for $\beta$ and $\gamma$ in terms of $p_{CC}$ and $p_{DD}$ gives
 
 ```math
-p_{CD} = \frac{p_{CC}(T-P) - (1+p_{DD})(T-R)}{R-P}, \qquad p_{DC} = \frac{(1-p_{CC})(P-S) + p_{DD}(R-S)}{R-P}, \qquad s_Y = \frac{(1-p_{CC})P + p_{DD}R}{(1-p_{CC}) + p_{DD}} .
+\begin{aligned}
+p_{CD} &= \frac{p_{CC}(T-P) - (1+p_{DD})(T-R)}{R-P}, \\
+p_{DC} &= \frac{(1-p_{CC})(P-S) + p_{DD}(R-S)}{R-P}, \\
+s_Y &= \frac{(1-p_{CC})P + p_{DD}R}{(1-p_{CC}) + p_{DD}} .
+\end{aligned}
 ```
 
 Any score between $P$ and $R$ can be imposed. Press & Dyson note that X cannot fix its own score in the same way.
@@ -170,7 +174,10 @@ Any score between $P$ and $R$ can be imposed. Press & Dyson note that X cannot f
 **Extortioners** set $\tilde{\mathbf p} = \phi\bigl[(S_X - P\mathbf 1) - \chi(S_Y - P\mathbf 1)\bigr]$ with $\chi \ge 1$, which enforces $s_X - P = \chi\,(s_Y - P)$. Every unit that Y gains above mutual defection gives X $\chi$ units. Written out,
 
 ```math
-p_{CC} = 1 - \phi(\chi-1)(R-P), \quad p_{CD} = 1 - \phi\bigl[(P-S) + \chi(T-P)\bigr], \quad p_{DC} = \phi\bigl[(T-P) + \chi(P-S)\bigr], \quad p_{DD} = 0.
+\begin{aligned}
+p_{CC} &= 1 - \phi(\chi-1)(R-P), & p_{CD} &= 1 - \phi\bigl[(P-S) + \chi(T-P)\bigr], \\
+p_{DC} &= \phi\bigl[(T-P) + \chi(P-S)\bigr], & p_{DD} &= 0.
+\end{aligned}
 ```
 
 Here $\phi$ must be small enough that all four are probabilities. `zd_phi_max` computes the bound.
