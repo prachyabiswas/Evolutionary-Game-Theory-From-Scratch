@@ -61,7 +61,21 @@ Things to watch:
 - For agent-based simulations, fix and report the random seed (`numpy.random.default_rng(seed)`), run several independent replicates, and report a mean with an interval instead of a single run.
 - Compare agent-based results with the mean-field ODE (Chapter 09). Agreement for large $N$ is a strong check of the code; disagreement for small $N$ is often the interesting result.
 
-## 11.5 Reproducibility checklist
+- Many long-run quantities are solutions of linear systems, so solve them rather than simulate: the stationary distribution of a repeated game (Section 9.6), coalescence times on a graph (Section 9.8). A simulation then becomes an independent check of the linear algebra.
+
+## 11.5 Heteroclinic cycles: change coordinates
+
+Orbits that approach a heteroclinic cycle (Sections 5.5 and 5.7) come closer and closer to the boundary of the state space. In double precision, $1 - x$ cannot be smaller than about $10^{-16}$, so the computed orbit is eventually rounded onto an edge and stops moving. That is an artefact of the number format, not of the model.
+
+The cure is to integrate in **logit coordinates**, $u = \ln\frac{x}{1-x}$. For any equation of the form $\dot x = x(1-x)\,h$,
+
+```math
+\dot u = \frac{\dot x}{x(1-x)} = h ,
+```
+
+which is smooth on the whole real line. Approaching the edge now means $u \to \pm\infty$, which floating-point numbers handle without trouble. `foundations.feedback.weitz_logit_rhs` does this for the feedback game, and Figure 9b was computed this way. For the replicator equation on a simplex the same idea uses $u_i = \ln(x_i/x_n)$, with $\dot u_i = f_i - f_n$.
+
+## 11.6 Reproducibility checklist
 
 - [ ] Every figure is produced by a script in the repository (`scripts/make_figures.py`).
 - [ ] Every analytical claim in the notes has a test (`tests/`).
@@ -71,7 +85,7 @@ Things to watch:
 Run everything from the module folder:
 
 ```bash
-python -m pytest tests            # 49 checks of the claims in these notes
+python -m pytest tests            # 83 checks of the claims in these notes
 python scripts/make_figures.py    # regenerates every figure in figures/
 ```
 
@@ -80,5 +94,6 @@ python scripts/make_figures.py    # regenerates every figure in figures/
 - Euler, Heun and RK4 have global errors of order 1, 2 and 4; verify the order on a problem with a known solution.
 - Conserved quantities and analytic thresholds are the best tests of a simulation.
 - Delay equations need a history and a grid aligned with the delay; Markov chains need seeds and replicates.
+- Near heteroclinic cycles, integrate in logit coordinates so that rounding does not stick the orbit to the boundary.
 
-**Code.** `foundations.odes`, `foundations.dde`. **Tests.** `test_convergence_order`, `test_rk4_matches_logistic_solution`, `test_dde_without_feedback_is_exact`.
+**Code.** `foundations.odes`, `foundations.dde`, `foundations.feedback.weitz_logit_rhs`. **Tests.** `test_convergence_order`, `test_rk4_matches_logistic_solution`, `test_dde_without_feedback_is_exact`, `test_asymmetric_game_approaches_heteroclinic_cycle`.
