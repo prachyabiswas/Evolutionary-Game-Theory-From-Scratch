@@ -47,16 +47,16 @@ A strategy grows when it earns more than the average. Every chapter in this modu
 | Chapter | Tool | What it answers about EGT models |
 |---|---|---|
 | [01](01-growth-models.md) | Exponential and logistic growth | Why the two-strategy replicator equation is a logistic equation |
-| [02](02-one-dimensional-flows.md) | Phase lines, linear stability, bifurcations | Which $2\times2$ games end in cooperation, defection or coexistence |
+| [02](02-one-dimensional-flows.md) | Phase lines, linear stability, bifurcations | Which $2\times2$ games end in cooperation, defection or coexistence; multiplayer games |
 | [03](03-linear-systems.md) | Eigenvalues, trace–determinant plane | How rest points look in two dimensions |
 | [04](04-nonlinear-systems-and-jacobians.md) | Jacobians, Hartman–Grobman, Routh–Hurwitz | Local stability of interior equilibria (Rock–Paper–Scissors) |
-| [05](05-lyapunov-functions-and-invariants.md) | Lyapunov functions, constants of motion, KL divergence | Global stability, ESS, cycling in zero-sum games |
-| [06](06-limit-cycles-and-hopf-bifurcation.md) | Limit cycles, Hopf bifurcation | How oscillations of cooperation are born |
+| [05](05-lyapunov-functions-and-invariants.md) | Lyapunov functions, constants of motion, KL divergence | Global stability, ESS, cycling in zero-sum games and feedback games |
+| [06](06-limit-cycles-and-hopf-bifurcation.md) | Limit cycles, Hopf bifurcation | How oscillations of cooperation are born, by delay or by environmental feedback |
 | [07](07-delay-differential-equations.md) | Delay differential equations | Delayed information and delayed payoffs |
 | [08](08-discrete-time-maps.md) | Discrete maps, multiplicative weights | Learning algorithms that update in rounds |
-| [09](09-probability-and-markov-chains.md) | Markov chains, Fermi and aspiration rules | Finite populations, fixation, repeated games |
+| [09](09-probability-and-markov-chains.md) | Markov chains, Fermi and aspiration rules | Finite populations, fixation, repeated games, ZD strategies, graphs |
 | [10](10-learning-dynamics-toolkit.md) | Softmax, entropy, regularised learning | From reinforcement learning to replicator dynamics |
-| [11](11-numerical-methods.md) | Integrators, delay solvers, checks | Simulating all of the above correctly |
+| [11](11-numerical-methods.md) | Integrators, delay solvers, checks | Simulating all of the above correctly, near heteroclinic cycles too |
 
 ## Paper map: papers 39–50 of the reading list
 
@@ -76,5 +76,17 @@ These twelve papers (numbers from the project's reading list) are the closest to
 | 48 | Akata et al. (2025), *Playing repeated games with large language models* | repeated games, memory-one strategies as Markov chains | 09, 10 |
 | 49 | Wesson & Rand (2015), *Hopf bifurcations in delayed rock–paper–scissors replicator dynamics* | delay equations, Hopf bifurcation | 04, 06, 07 |
 | 50 | Mittal, Mukhopadhyay & Chakraborty (2020), *Evolutionary dynamics of the delayed replicator–mutator equation* | delay equations, mutation, Hopf bifurcation | 02, 06, 07 |
+
+
+Six earlier papers of the reading list are classics whose mathematics every later paper uses. Each has its own section:
+
+| # | Paper | Main mathematical tools | Section |
+|---|---|---|---|
+| 18 | Allen et al. (2017), *Evolutionary dynamics on any population structure* | random walks, coalescence times, linear systems | 9.8 |
+| 23 | Press & Dyson (2012), *Iterated Prisoner's Dilemma contains strategies that dominate any evolutionary opponent* | Markov chains, determinants, zero-determinant strategies | 9.7 |
+| 24 | Stewart & Plotkin (2013), *From extortion to generosity, evolution in the Iterated Prisoner's Dilemma* | fixation under weak selection, robustness | 9.7 |
+| 31 | Gokhale & Traulsen (2014), *Evolutionary multiplayer games* | polynomials, Descartes' rule of signs, random games | 2.6 |
+| 36 | Weitz et al. (2016), *An oscillating tragedy of the commons in replicator dynamics with game-environment feedback* | constants of motion, heteroclinic cycles | 5.7 |
+| 38 | Tilman, Plotkin & Akçay (2020), *Evolutionary games with environmental feedbacks* | Jacobians, Hopf bifurcation, fast–slow systems | 6.7 |
 
 Full citations with DOIs are in [references.md](../references.md).
