@@ -4,7 +4,9 @@ Covers
 - stationary distributions of finite chains,
 - one-dimensional birth-death chains (fixation probability, stationary law),
 - the Fermi (pairwise comparison) and aspiration switching rules,
-- payoffs of memory-one strategies in the repeated Prisoner's Dilemma.
+- payoffs of memory-one strategies in the repeated Prisoner's Dilemma,
+- zero-determinant strategies (equalizers, extortion, generosity) and the
+  weak-selection robustness test of Stewart & Plotkin (2013).
 """
 
 from __future__ import annotations
@@ -161,3 +163,83 @@ def memory_one_payoffs(p, q, game: Game2x2, error: float = 0.01):
     coop1 = v[0] + v[1]
     coop2 = v[0] + v[2]
     return float(pay1), float(pay2), float(coop1), float(coop2)
+
+
+# ----------------------------------------------------------------------
+# Zero-determinant strategies (Press & Dyson 2012; Stewart & Plotkin 2013)
+# ----------------------------------------------------------------------
+_BASE = np.array([1.0, 1.0, 0.0, 0.0])
+
+
+def _payoff_vectors(game: Game2x2):
+    s_x = np.array([game.R, game.S, game.T, game.P])  # focal player X, states (CC, CD, DC, DD)
+    s_y = np.array([game.R, game.T, game.S, game.P])  # co-player Y, same states seen by X
+    return s_x, s_y
+
+
+def zd_direction(game: Game2x2, chi: float, kappa: float) -> np.ndarray:
+    """Direction c of the ZD family p = (1, 1, 0, 0) + phi * c.
+
+    c = (S_X - kappa 1) - chi (S_Y - kappa 1): a strategy of this form enforces
+    s_X - kappa = chi (s_Y - kappa) against every co-player.
+    """
+    s_x, s_y = _payoff_vectors(game)
+    return (s_x - kappa) - chi * (s_y - kappa)
+
+
+def zd_phi_max(game: Game2x2, chi: float, kappa: float) -> float:
+    """Largest phi > 0 for which the ZD strategy is a valid probability vector (0 if none)."""
+    c = zd_direction(game, chi, kappa)
+    bound = np.inf
+    for base, ci in zip(_BASE, c):
+        if base == 1.0:            # p_i = 1 + phi c_i needs c_i <= 0
+            if ci > 1e-12:
+                return 0.0
+            if ci < 0:
+                bound = min(bound, 1.0 / -ci)
+        else:                      # p_i = phi c_i needs c_i >= 0
+            if ci < -1e-12:
+                return 0.0
+            if ci > 0:
+                bound = min(bound, 1.0 / ci)
+    return float(bound)
+
+
+def zd_strategy(game: Game2x2, chi: float, kappa: float, phi: float | None = None) -> np.ndarray:
+    """Memory-one ZD strategy (p_CC, p_CD, p_DC, p_DD) enforcing s_X - kappa = chi (s_Y - kappa).
+
+    kappa = P gives extortion (chi > 1), kappa = R gives generosity (chi > 1).
+    If ``phi`` is omitted, the midpoint of its feasible range is used.
+    """
+    phi_max = zd_phi_max(game, chi, kappa)
+    if phi_max <= 0:
+        raise ValueError("no feasible ZD strategy for these chi and kappa")
+    if phi is None:
+        phi = phi_max / 2.0
+    if not 0 < phi <= phi_max + 1e-12:
+        raise ValueError(f"phi must lie in (0, {phi_max:.6g}]")
+    return np.clip(_BASE + phi * zd_direction(game, chi, kappa), 0.0, 1.0)
+
+
+def equalizer_strategy(game: Game2x2, p_cc: float, p_dd: float) -> np.ndarray:
+    """Press-Dyson equalizer: fixes the co-player's score whatever he does (their Eq. 8)."""
+    R, S, T, P = game.R, game.S, game.T, game.P
+    p_cd = (p_cc * (T - P) - (1 + p_dd) * (T - R)) / (R - P)
+    p_dc = ((1 - p_cc) * (P - S) + p_dd * (R - S)) / (R - P)
+    p = np.array([p_cc, p_cd, p_dc, p_dd])
+    if np.any(p < -1e-12) or np.any(p > 1 + 1e-12):
+        raise ValueError("this (p_cc, p_dd) gives no feasible equalizer")
+    return np.clip(p, 0.0, 1.0)
+
+
+def equalizer_score(game: Game2x2, p_cc: float, p_dd: float) -> float:
+    """Co-player score enforced by the equalizer: ((1 - p_cc) P + p_dd R) / ((1 - p_cc) + p_dd)."""
+    return float(((1 - p_cc) * game.P + p_dd * game.R) / ((1 - p_cc) + p_dd))
+
+
+def weak_selection_robust(s_xx: float, s_xy: float, s_yx: float, s_yy: float, N: int) -> bool:
+    """Stewart & Plotkin (2013), Eq. 1: resident Y resists mutant X under weak selection.
+
+    s_ab is the payoff of a against b. True when a single X cannot be favoured to replace Y.
+    """
+    return s_xx * (N - 2) + s_xy * (2 * N - 1) <= s_yx * (N + 1) + 2 * s_yy * (N - 2) + 1e-12
