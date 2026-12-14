@@ -16,7 +16,7 @@ Every module pairs the mathematics, derived step by step, with Python simulation
 
 | Module | Topic | Main contents | Status |
 |---|---|---|---|
-| 01 | [Mathematical Foundations](01-Mathematical-Foundations) | Growth models, stability, Jacobians, Lyapunov functions, Hopf bifurcation, delay equations, discrete maps, Markov chains, learning dynamics | Complete |
+| 01 | [Mathematical Foundations](01-Mathematical-Foundations) | Growth models, stability, Jacobians, Lyapunov functions, Hopf bifurcation, delay equations, discrete maps, Markov chains, learning dynamics, ZD strategies, multiplayer games, games on graphs, environmental feedback | Complete |
 | 02 | Classical Game Theory | Payoff matrices, dominance, Nash equilibrium, mixed strategies, social dilemmas | Planned |
 | 03 | Evolutionarily Stable Strategies | From rational players to populations, ESS conditions, Hawk-Dove game | Planned |
 | 04 | Replicator Dynamics | Replicator equation, folk theorem, full analysis of 2x2 games, Rock-Paper-Scissors, time delay | Planned |
