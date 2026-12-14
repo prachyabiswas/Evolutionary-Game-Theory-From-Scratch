@@ -111,7 +111,13 @@ g(x,n) = (1-2n)\bigl[a + b\,x\bigr], \qquad a = P - S, \quad b = (T-R) - (P-S).
 \varepsilon\,\frac{(1+\theta)x - 1}{x(1-x)(a+bx)}\,dx = \frac{1-2n}{n(1-n)}\,dn = d\ln\bigl(n(1-n)\bigr).
 ```
 
-Partial fractions split the left-hand integrand into $-\frac{1}{a\,x} + \frac{\theta}{(a+b)(1-x)} + \frac{b\,[(1+\theta)a + b]}{a(a+b)}\cdot\frac{1}{a+bx}$. Integrating,
+Partial fractions split the left-hand integrand into three simple terms:
+
+```math
+\frac{(1+\theta)x - 1}{x(1-x)(a+bx)} = -\frac{1}{a\,x} + \frac{\theta}{(a+b)(1-x)} + \frac{b\,\bigl[(1+\theta)a + b\bigr]}{a(a+b)}\cdot\frac{1}{a+bx}.
+```
+
+Integrating,
 
 ```math
 F(x) = -\frac{\ln x}{a} - \frac{\theta\ln(1-x)}{a+b} + \frac{(1+\theta)a + b}{a(a+b)}\ln(a+bx), \qquad H(x,n) = \ln\bigl(n(1-n)\bigr) - \varepsilon F(x),
