@@ -23,6 +23,21 @@ The *Basis* column records which part of each paper these notes are built on.
 
 For papers 43 and 49 the notes state only what the abstracts state. Their main results are reproduced numerically or derived independently here (Figure 6; Chapter 07).
 
+## Earlier papers of the reading list used in these notes
+
+These six papers come from the first part of the reading list. Each is the source of one section of the notes.
+
+| # | Reference | Basis | Section |
+|---|---|---|---|
+| 18 | Allen, B., Lippner, G., Chen, Y.-T., Fotouhi, B., Momeni, N., Yau, S.-T., & Nowak, M. A. (2017). Evolutionary dynamics on any population structure. *Nature*, 544(7649), 227–230. [doi:10.1038/nature21723](https://doi.org/10.1038/nature21723) | full text (main text and appendices on coalescence times and transitive graphs) | 9.8 |
+| 23 | Press, W. H., & Dyson, F. J. (2012). Iterated Prisoner's Dilemma contains strategies that dominate any evolutionary opponent. *Proceedings of the National Academy of Sciences*, 109(26), 10409–10413. [doi:10.1073/pnas.1206569109](https://doi.org/10.1073/pnas.1206569109) | full text | 9.7 |
+| 24 | Stewart, A. J., & Plotkin, J. B. (2013). From extortion to generosity, evolution in the Iterated Prisoner's Dilemma. *Proceedings of the National Academy of Sciences*, 110(38), 15348–15353. [doi:10.1073/pnas.1306246110](https://doi.org/10.1073/pnas.1306246110) | full text (main text) | 9.7 |
+| 31 | Gokhale, C. S., & Traulsen, A. (2014). Evolutionary multiplayer games. *Dynamic Games and Applications*, 4(4), 468–488. [doi:10.1007/s13235-014-0106-2](https://doi.org/10.1007/s13235-014-0106-2) | full text (sections on the gain function, equilibria and random games) | 2.6 |
+| 36 | Weitz, J. S., Eksin, C., Paarporn, K., Brown, S. P., & Ratcliff, W. C. (2016). An oscillating tragedy of the commons in replicator dynamics with game-environment feedback. *Proceedings of the National Academy of Sciences*, 113(47), E7518–E7525. [doi:10.1073/pnas.1604096113](https://doi.org/10.1073/pnas.1604096113) | full text (main text) | 5.7 |
+| 38 | Tilman, A. R., Plotkin, J. B., & Akçay, E. (2020). Evolutionary games with environmental feedbacks. *Nature Communications*, 11, 915. [doi:10.1038/s41467-020-14531-6](https://doi.org/10.1038/s41467-020-14531-6) | full text (main text; supplementary notes not used) | 6.7 |
+
+Two results in these sections are our own derivations rather than quotations: the explicit constant of motion in Section 5.7 (Weitz et al. prove that one exists) and the trace formula for $\varepsilon_{crit}$ in Section 6.7 (Tilman et al. give their own expressions in their supplementary notes). Both are checked by the tests.
+
 ## Other papers cited in the notes
 
 - Alboszta, J., & Miękisz, J. (2004). Stability of evolutionarily stable strategies in discrete replicator dynamics with time delay. *Journal of Theoretical Biology*, 231(2), 175–179. [doi:10.1016/j.jtbi.2004.06.012](https://doi.org/10.1016/j.jtbi.2004.06.012). Cited as summarised by Mittal et al. (2020).
