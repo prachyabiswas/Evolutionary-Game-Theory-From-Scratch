@@ -129,11 +129,87 @@ where player 2 reads the state from its own side ($CD$ for player 1 is $DC$ for 
 
 A single error sends two Tit-for-Tat players into alternating retaliation. Two Grim players fall into permanent defection, while Win-Stay Lose-Shift returns to cooperation after one round. This is why error-correcting strategies dominate in noisy evolutionary simulations. It also explains the behaviour Akata et al. (2025, paper 48) observe in GPT-4. In finitely repeated Prisoner's Dilemma games over ten rounds, GPT-4 does well because it is unforgiving, defecting permanently after a single defection. In the Battle of the Sexes it fails to coordinate on an alternating pattern. In memory-one terms, its play resembles Grim: profitable against exploiters, but costly when the other side errs.
 
+## 9.7 Zero-determinant strategies (papers 23, 24)
+
+Press & Dyson (2012, paper 23) found that a memory-one player can force a linear relation between the two long-run payoffs, whatever the co-player does. Call the focal player X, with strategy $\mathbf p$, and the co-player Y, with $\mathbf q$. Take the chain of Section 9.6 without errors, with transition matrix $M$ and stationary row vector $v$, and write the payoff vectors over the states $(CC, CD, DC, DD)$, seen from X, as
+
+```math
+S_X = (R, S, T, P), \qquad S_Y = (R, T, S, P).
+```
+
+**Step 1: a determinant formula.** Because $v(M - I) = 0$, the matrix $M - I$ is singular, and every row of its adjugate is proportional to $v$. Press & Dyson add the first column of $M - I$ to the second and third. This does not change the determinant, and afterwards the second column depends only on X:
+
+```math
+\tilde{\mathbf p} = (p_{CC} - 1,\; p_{CD} - 1,\; p_{DC},\; p_{DD}),
+```
+
+and the third only on Y. Replacing the fourth column by any vector $f$ gives a determinant $D(\mathbf p, \mathbf q, f)$ with $v\cdot f \propto D(\mathbf p, \mathbf q, f)$.
+
+**Step 2: payoffs as a ratio of determinants.** The long-run payoffs are $s_X = v\cdot S_X/(v\cdot\mathbf 1)$ and $s_Y = v\cdot S_Y/(v\cdot\mathbf 1)$. Since $D$ is linear in its last column, for any numbers $\alpha$, $\beta$, $\gamma$
+
+```math
+\alpha s_X + \beta s_Y + \gamma = \frac{D(\mathbf p, \mathbf q, \alpha S_X + \beta S_Y + \gamma\mathbf 1)}{D(\mathbf p, \mathbf q, \mathbf 1)} .
+```
+
+**Step 3: make the determinant vanish.** If X chooses $\mathbf p$ with $\tilde{\mathbf p} = \alpha S_X + \beta S_Y + \gamma\mathbf 1$, the second and fourth columns are equal, the numerator is zero, and
+
+```math
+\alpha s_X + \beta s_Y + \gamma = 0 \quad\text{for every } \mathbf q .
+```
+
+These are the **zero-determinant (ZD) strategies**. Two families stand out.
+
+**Equalizers** ($\alpha = 0$) fix the co-player's score. Solving the four equations for $\beta$ and $\gamma$ in terms of $p_{CC}$ and $p_{DD}$ gives
+
+```math
+p_{CD} = \frac{p_{CC}(T-P) - (1+p_{DD})(T-R)}{R-P}, \qquad p_{DC} = \frac{(1-p_{CC})(P-S) + p_{DD}(R-S)}{R-P}, \qquad s_Y = \frac{(1-p_{CC})P + p_{DD}R}{(1-p_{CC}) + p_{DD}} .
+```
+
+Any score between $P$ and $R$ can be imposed. Press & Dyson note that X cannot fix its own score in the same way.
+
+**Extortioners** set $\tilde{\mathbf p} = \phi\bigl[(S_X - P\mathbf 1) - \chi(S_Y - P\mathbf 1)\bigr]$ with $\chi \ge 1$, which enforces $s_X - P = \chi\,(s_Y - P)$. Every unit that Y gains above mutual defection gives X $\chi$ units. Written out,
+
+```math
+p_{CC} = 1 - \phi(\chi-1)(R-P), \quad p_{CD} = 1 - \phi\bigl[(P-S) + \chi(T-P)\bigr], \quad p_{DC} = \phi\bigl[(T-P) + \chi(P-S)\bigr], \quad p_{DD} = 0.
+```
+
+Here $\phi$ must be small enough that all four are probabilities. `zd_phi_max` computes the bound.
+
+**Worked example** (Press & Dyson's numbers, $T = 5$, $R = 3$, $P = 1$, $S = 0$, $\chi = 3$).
+
+1. The direction is $(S_X - 1) - 3(S_Y - 1) = (2, -1, 4, 0) - 3(2, 4, -1, 0) = (-4, -13, 7, 0)$, so $\mathbf p = (1 - 4\phi,\; 1 - 13\phi,\; 7\phi,\; 0)$.
+2. $p_{CD} \ge 0$ requires $\phi \le 1/13$. Halfway, $\phi = 1/26$, gives $\mathbf p = (11/13,\; 1/2,\; 7/26,\; 0)$.
+3. Against an unconditional cooperator only $CC$ and $DC$ occur, with $\Pr(CC) = p_{DC}/(1 - p_{CC} + p_{DC}) = 7/11$. So $s_X = 3\cdot\tfrac{7}{11} + 5\cdot\tfrac{4}{11} = 41/11 \approx 3.73$ and $s_Y = 3\cdot\tfrac{7}{11} = 21/11 \approx 1.91$. Indeed $3.73 - 1 = 3\,(1.91 - 1)$.
+4. With $\chi = 1$ and $\phi = 1/(T - S) = 1/5$ the formula gives $\mathbf p = (1, 0, 1, 0)$: Tit-for-Tat is the ZD strategy that enforces $s_X = s_Y$.
+
+Figure 10a shows both families against 300 random co-players. Every extortioner point lies on the line of slope 3 through $(P, P)$, and every equalizer point on the vertical line $s_Y = 2$.
+
+**Step 4: what evolution does with them.** Stewart & Plotkin (2013, paper 24) ask whether ZD strategies survive in a population of size $N$ under weak selection. Write $s_{ab}$ for the payoff of $a$ against $b$. A resident Y resists a mutant X, in the sense that the mutant's fixation probability is at most $1/N$, if and only if
+
+```math
+s_{xx}(N-2) + s_{xy}(2N-1) \le s_{yx}(N+1) + 2s_{yy}(N-2)
+```
+
+(their Eq. 1; `weak_selection_robust`). In the donation game ($R = B - C$, $S = -C$, $T = B$, $P = 0$) they write the ZD relation enforced by Y as $s_{xy} - \kappa = \chi(s_{yx} - \kappa)$ with $0 \le \chi \le 1$. Note the orientation: their $\chi$ is $1/\chi$ in the form used above. $\kappa = P = 0$ gives the extortioners. $\kappa = R = B - C$ gives the **generous** strategies: if the co-player falls short of mutual cooperation, the generous player falls further short. Their findings are that extortioners are unsuccessful except in very small populations, and that a generous ZD resident ($\kappa = B - C$) is robust against every mutant if and only if
+
+```math
+\chi \ge \frac{N+1}{2N-1},
+```
+
+which is $11/19 \approx 0.58$ for $N = 10$ and tends to $1/2$ in large populations. In their simulations, populations move from extortion to generosity.
+
+The threshold can be checked against one natural class of mutants. Let X cooperate fully with its own kind ($s_{xx} = R$), and substitute $s_{xy} = R + \chi(s_{yx} - R)$. The criterion reduces to $(s_{yx} - R)\bigl[(2N-1)\chi - (N+1)\bigr] \le 0$. A mutant that costs the resident something ($s_{yx} < R$) is therefore resisted exactly when $\chi \ge (N+1)/(2N-1)$. (This one-line check is ours; the paper proves the threshold against all mutants.) One caution for numerical work: a generous strategy has $p_{CC} = 1$, so mutual cooperation can be an absorbing state. Long-run payoffs may then depend on the opening moves, and an error rate or an explicit first move must be specified.
+
+![ZD strategies and multiplayer gain functions](../figures/fig10_zd_and_multiplayer.png)
+
+*Figure 10. (a) Long-run payoffs of a ZD player against 300 random memory-one co-players ($T = 5$, $R = 3$, $P = 1$, $S = 0$). The grey region is the set of feasible payoff pairs and the dotted line is $s_X = s_Y$. Extortioner ($\chi = 3$, $\mathbf p = (11/13, 1/2, 7/26, 0)$): points on $s_X - 1 = 3(s_Y - 1)$. Equalizer ($\mathbf p = (0.9, 0.7, 0.2, 0.1)$): points on $s_Y = 2$. (b) Gain functions of three multiplayer games (Chapter 02, Section 2.6); filled circles are stable interior rest points, open circles unstable.*
+
 ## Key takeaways
 
 - Stationary distributions solve $\pi = \pi P$; for birth–death chains, detailed balance gives them in closed form.
 - Fixation probability: $\rho = 1/\bigl(1 + \sum_k\prod_{j\le k}T_j^-/T_j^+\bigr)$, equal to $1/N$ under neutrality.
 - The Fermi rule compares with a model, the aspiration rule with a target; both are logistic functions.
 - Repeated games between memory-one strategies are four-state Markov chains.
+- A zero-determinant strategy makes $\alpha s_X + \beta s_Y + \gamma = 0$ hold against every co-player; evolution favours the generous ones over extortioners.
 
-**Code.** `foundations.markov`: `stationary_distribution`, `fixation_probability`, `birth_death_stationary`, `fermi`, `aspiration_switch`, `pairwise_comparison_rates`, `aspiration_rates`, `memory_one_payoffs`. **Tests.** `tests/test_markov_learning.py`.
+**Code.** `foundations.markov`: `stationary_distribution`, `fixation_probability`, `birth_death_stationary`, `fermi`, `aspiration_switch`, `pairwise_comparison_rates`, `aspiration_rates`, `memory_one_payoffs`, `zd_strategy`, `zd_phi_max`, `equalizer_strategy`, `equalizer_score`, `weak_selection_robust`. **Tests.** `tests/test_markov_learning.py`, `tests/test_zd_multiplayer.py` (ZD part).
