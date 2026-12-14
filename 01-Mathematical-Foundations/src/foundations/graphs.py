@@ -93,7 +93,8 @@ def critical_benefit_cost(W, tol: float = 1e-9) -> float:
     """Critical ratio (b/c)* = t2 / (t3 - t1) for Death-Birth updating.
 
     Returns +inf when t3 = t1 (neither cooperation nor spite is favoured, as
-    on any bipartite graph); a negative value means only spite can be favoured.
+    on a star or any complete bipartite graph, where all walks of odd length
+    are equivalent); a negative value means only spite can be favoured.
     """
     tau = coalescence_times(W)
     t1, t2, t3 = (walk_coalescence_time(W, n, tau) for n in (1, 2, 3))

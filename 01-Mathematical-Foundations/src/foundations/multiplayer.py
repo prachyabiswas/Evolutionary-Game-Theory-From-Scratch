@@ -6,9 +6,11 @@ earns a_k, a B-player earns b_k. With A at frequency x and random grouping,
     x' = x (1 - x) g(x),   g(x) = sum_k C(d-1, k) x^k (1-x)^(d-1-k) beta_k,
 
 with beta_k = a_k - b_k (see the review of Gokhale & Traulsen 2014). g is a
-polynomial in Bernstein form, so it has at most d - 1 roots in (0, 1), and by
-the variation-diminishing property of the Bernstein basis it has no more roots
-there than sign changes in (beta_0, ..., beta_{d-1}), and the same parity.
+polynomial of degree at most d - 1, so it has at most d - 1 roots in (0, 1).
+With y = x / (1 - x) it becomes an ordinary polynomial whose coefficients
+C(d-1, k) beta_k have the signs of beta_k, so by Descartes' rule of signs it
+has no more roots in (0, 1) than sign changes in (beta_0, ..., beta_{d-1}),
+and the same parity.
 """
 
 from __future__ import annotations
