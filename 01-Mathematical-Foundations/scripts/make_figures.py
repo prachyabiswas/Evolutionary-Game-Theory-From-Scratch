@@ -23,9 +23,17 @@ MODULE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MODULE / "src"))
 
 from foundations.dde import late_amplitude, solve_dde  # noqa: E402
+from foundations.feedback import (  # noqa: E402
+    EnvironmentalGame, tilman_rhs, weitz_interior, weitz_logit_rhs, weitz_rhs)
 from foundations.games import EXAMPLES, Game2x2  # noqa: E402
 from foundations.maps import kl_divergence, mwu_two_player, replicator_two_player  # noqa: E402
-from foundations.markov import aspiration_rates, birth_death_stationary, fermi  # noqa: E402
+from foundations.graphs import (  # noqa: E402
+    complete_graph, critical_benefit_cost, cycle_graph, double_star, stars_on_complete_hubs,
+    transitive_benefit_cost)
+from foundations.markov import (  # noqa: E402
+    aspiration_rates, birth_death_stationary, equalizer_strategy, fermi, memory_one_payoffs, zd_strategy)
+from foundations.multiplayer import (  # noqa: E402
+    gain_coefficients, gain_function, interior_equilibria, public_goods_game, volunteers_dilemma)
 from foundations.odes import integrate, logistic_exact  # noqa: E402
 
 OUT = MODULE / "figures"
@@ -344,8 +352,143 @@ def fig08_numerical_methods():
     save(fig, "fig08_numerical_methods")
 
 
+# ----------------------------------------------------------------------
+def fig09_feedback_games():
+    fig, axes = plt.subplots(2, 2, figsize=(7.4, 5.9))
+    theta, eps = 2.0, 0.1
+
+    ax = axes[0, 0]
+    game = EnvironmentalGame.weitz_symmetric(R=3, S=0, T=5, P=1)
+    for z0, col in [((0.4, 0.45), BLUE), ((0.5, 0.4), SKY), ((0.7, 0.3), GREEN), ((0.8, 0.15), ORANGE)]:
+        _, X = integrate(weitz_rhs(game, theta, eps), z0, (0, 25), 0.002, "rk4")
+        ax.plot(X[:, 0], X[:, 1], color=col, lw=1.1)
+    xs, ns = weitz_interior(theta)
+    ax.plot(xs, ns, "*", color="black", ms=8)
+    ax.annotate("", xy=(0.95, 0.62), xytext=(0.97, 0.38),
+                arrowprops=dict(arrowstyle="->", color=GREY, lw=1))
+    ax.set(xlim=(0, 1), ylim=(0, 1), xlabel="cooperators $x$", ylabel="environment $n$")
+    ax.set_title("Symmetric feedback: neutral cycles")
+    panel_letter(ax, "a")
+
+    ax = axes[0, 1]
+    cycling = EnvironmentalGame(R0=3.5, S0=1, T0=2, P0=0.05, R1=4, S1=1, T1=4.5, P1=2)
+    logit0 = np.log(np.array([0.4, 0.45]) / np.array([0.6, 0.55]))
+    t, W = integrate(weitz_logit_rhs(cycling, theta, eps), logit0, (0, 300), 0.01, "rk4")
+    X = 1 / (1 + np.exp(-np.clip(W, -700, 700)))
+    ax.plot(t, X[:, 0], color=BLUE, lw=1.1, label="cooperators $x$")
+    ax.plot(t, X[:, 1], color=GREEN, lw=1.1, label="environment $n$")
+    ax.set(xlim=(0, 300), ylim=(-0.03, 1.32), xlabel="time $t$", ylabel="fraction")
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax.set_title("Asymmetric feedback: heteroclinic cycle")
+    ax.legend(loc="upper center", ncol=2, fontsize=8)
+    panel_letter(ax, "b")
+
+    tilman = EnvironmentalGame(R0=2, S0=1, T0=0, P0=0, R1=3, S1=0, T1=4, P1=2)
+    ax = axes[1, 0]
+    for e, col, lab in [(0.1, BLUE, r"$\varepsilon = 0.1$: limit cycle"), (0.4, ORANGE, r"$\varepsilon = 0.4$: stable focus")]:
+        t, X = integrate(tilman_rhs(tilman, e), (0.3, 0.75), (0, 300), 0.02, "rk4")
+        ax.plot(X[:, 0], X[:, 1], color=col, lw=1.0, label=lab)
+    ax.plot(0.5, 0.5, "o", color="black", ms=4)
+    ax.set(xlim=(0, 1), ylim=(0, 1), xlabel="low-impact players $x$", ylabel="environment $n$")
+    ax.set_title("Decaying resource (Tilman et al.)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, fontsize=8)
+    panel_letter(ax, "c")
+
+    ax = axes[1, 1]
+    eps_values = np.array([0.05, 0.1, 0.15, 0.2, 0.22, 0.235, 0.245, 0.249, 0.252, 0.26, 0.28, 0.32])
+    amp = []
+    for e in eps_values:
+        t, X = integrate(tilman_rhs(tilman, e), (0.45, 0.5), (0, 4000), 0.02, "rk4")
+        amp.append(np.ptp(X[t > 3000, 0]))
+    ax.plot(eps_values, amp, "o-", color=BLUE, ms=4)
+    ax.axvline(0.25, color=GREY, ls="--", lw=0.9)
+    ax.text(0.255, 0.85, r"$\varepsilon_{crit} = 1/4$", color=GREY, fontsize=8)
+    ax.set(xlim=(0.03, 0.33), ylim=(-0.03, 1.05), xlabel=r"feedback speed $\varepsilon$",
+           ylabel="late range of $x(t)$")
+    ax.set_title("A supercritical Hopf bifurcation")
+    panel_letter(ax, "d")
+    fig.tight_layout()
+    save(fig, "fig09_feedback_games")
+
+
+def fig10_zd_and_multiplayer():
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.1))
+    game = Game2x2(R=3, S=0, T=5, P=1)
+    ax = axes[0]
+    corners = np.array([[3, 3], [5, 0], [1, 1], [0, 5], [3, 3]])  # (s_Y, s_X): CC, CD, DD, DC
+    ax.fill(corners[:, 0], corners[:, 1], color=GREY, alpha=0.12, lw=0)
+    ax.plot([0, 5], [0, 5], color=GREY, ls=":", lw=0.8)
+    rng = np.random.default_rng(0)
+    opponents = rng.uniform(0, 1, size=(300, 4))
+    extortioner = zd_strategy(game, chi=3, kappa=game.P)
+    equalizer = equalizer_strategy(game, 0.9, 0.1)
+    for strat, col, lab in [(extortioner, BLUE, r"extortioner, $\chi = 3$"), (equalizer, ORANGE, "equalizer, $s_Y = 2$")]:
+        pts = np.array([memory_one_payoffs(strat, q, game, error=0.0)[:2] for q in opponents])
+        ax.plot(pts[:, 1], pts[:, 0], "o", color=col, ms=2.5, alpha=0.7, label=lab)
+    ax.set(xlim=(-0.2, 5.2), ylim=(-0.2, 5.2), xlabel="co-player's payoff $s_Y$", ylabel="ZD player's payoff $s_X$")
+    ax.set_aspect("equal")
+    ax.set_title("ZD strategies vs random co-players")
+    ax.legend(loc="upper right", fontsize=8, handletextpad=0.2)
+    panel_letter(ax, "a")
+
+    ax = axes[1]
+    x = np.linspace(0, 1, 400)
+    cases = [
+        (gain_coefficients(*volunteers_dilemma(5, 2.0, 1.0)), BLUE, "volunteer's dilemma, $d = 5$"),
+        (np.array([1, -3, 3, -1.2]), ORANGE, r"$\beta = (1, -3, 3, -1.2)$, $d = 4$"),
+        (gain_coefficients(*public_goods_game(5, 3.0)), GREEN, "public goods, $d = 5$, $r = 3$"),
+    ]
+    ax.axhline(0, color=GREY, lw=0.8)
+    for beta, col, lab in cases:
+        ax.plot(x, gain_function(beta, x), color=col, lw=1.2, label=lab)
+        for xs, kind in interior_equilibria(beta):
+            ax.plot(xs, 0, "o", ms=5, color=col, mfc=col if kind == "stable" else "white", zorder=3)
+    ax.set(xlim=(0, 1), ylim=(-1.3, 1.1), xlabel="frequency of A, $x$", ylabel="gain function $g(x)$")
+    ax.set_title("Multiplayer gain functions")
+    ax.legend(loc="lower left", fontsize=7.5)
+    panel_letter(ax, "b")
+    fig.tight_layout()
+    save(fig, "fig10_zd_and_multiplayer")
+
+
+def fig11_graphs():
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.9))
+    ax = axes[0]
+    leaves = np.array([3, 5, 10, 20, 40, 80])
+    two = [critical_benefit_cost(double_star(L)) for L in leaves]
+    three = [critical_benefit_cost(stars_on_complete_hubs(3, L)) for L in leaves]
+    ax.plot(leaves, two, "o-", color=BLUE, ms=4, label="two stars, hubs joined")
+    ax.plot(leaves, three, "s-", color=ORANGE, ms=4, label="three stars, hubs complete")
+    ax.axhline(2.5, color=BLUE, ls="--", lw=0.8)
+    ax.axhline(2.0, color=ORANGE, ls="--", lw=0.8)
+    ax.text(115, 2.5, "5/2", color=BLUE, va="center", fontsize=8)
+    ax.text(115, 2.0, "2", color=ORANGE, va="center", fontsize=8)
+    ax.set_xscale("log")
+    ax.set_xlim(2.6, 105)
+    ax.set_xticks(leaves, [str(L) for L in leaves])
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set(xlabel="leaves per star", ylabel=r"critical ratio $(b/c)^\ast$", ylim=(1.8, 3.6))
+    ax.set_title("Joining stars rescues cooperation")
+    ax.legend(loc="upper right", fontsize=8)
+    panel_letter(ax, "a")
+
+    ax = axes[1]
+    Ns = np.arange(5, 31)
+    computed = [critical_benefit_cost(cycle_graph(N)) for N in Ns]
+    ax.plot(Ns, [transitive_benefit_cost(N, 2) for N in Ns], color=GREY, lw=1, label="$(N-2)/(N/2-2)$")
+    ax.plot(Ns, computed, "o", color=BLUE, ms=3.5, label="cycle, coalescence times")
+    ax.axhline(2, color=GREY, ls=":", lw=0.8)
+    ax.set(xlabel="population size $N$", ylabel=r"critical ratio $(b/c)^\ast$", ylim=(0, 13))
+    ax.set_title("Cycle graph: exact threshold tends to $k = 2$")
+    ax.legend(loc="upper right", fontsize=8)
+    panel_letter(ax, "b")
+    fig.tight_layout()
+    save(fig, "fig11_graphs")
+
+
 FIGURES = [fig01_growth_models, fig02_phase_lines, fig03_linear_phase_portraits, fig04_rps_simplex,
-           fig05_delay_hopf, fig06_mwu_vs_replicator, fig07_fermi_aspiration, fig08_numerical_methods]
+           fig05_delay_hopf, fig06_mwu_vs_replicator, fig07_fermi_aspiration, fig08_numerical_methods,
+           fig09_feedback_games, fig10_zd_and_multiplayer, fig11_graphs]
 
 if __name__ == "__main__":
     wanted = sys.argv[1:]
