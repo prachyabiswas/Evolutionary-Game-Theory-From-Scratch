@@ -177,3 +177,62 @@ For $R = 3$, $S = 1$, $T = 5$, $P = 0$, how much guilt $\beta$ (advantageous ine
 3. Greed disappears when $T' < R$: $5 - 4\beta < 3$, so $\beta > 0.5$.
 4. Then $D_g < 0$ and $D_r < 0$: the game becomes **Harmony**, and all-C is the only stable state.
 </details>
+
+---
+
+### Exercise 14 · Volunteering in larger groups (Chapter 02)
+
+In a volunteer's dilemma with benefit $b = 2$ and cost $c = 1$, find the stable share of volunteers $x^\ast$ for groups of $d = 2$, $5$ and $10$. In each case, how likely is it that nobody in a group volunteers?
+
+<details><summary>Solution</summary>
+
+1. From Section 2.6, $g(x) = b(1-x)^{d-1} - c$, so $x^\ast = 1 - (c/b)^{1/(d-1)} = 1 - 2^{-1/(d-1)}$.
+2. $d = 2$: $x^\ast = 0.5$. $d = 5$: $x^\ast = 1 - 2^{-1/4} \approx 0.159$. $d = 10$: $x^\ast = 1 - 2^{-1/9} \approx 0.074$.
+3. Nobody volunteers with probability $(1 - x^\ast)^d = (c/b)^{d/(d-1)}$: $0.25$, $0.420$ and $0.463$.
+4. As $d \to \infty$ this tends to $c/b = 0.5$. Larger groups do not make the public good more secure: each member relies more on the others.
+</details>
+
+---
+
+### Exercise 15 · A milder extortioner (Chapter 09)
+
+For $T = 5$, $R = 3$, $P = 1$, $S = 0$, find the extortion strategy with $\chi = 2$ at half its largest $\phi$. What do the extortioner and an unconditional cooperator earn against each other?
+
+<details><summary>Solution</summary>
+
+1. Direction: $(S_X - 1) - 2(S_Y - 1) = (2, -1, 4, 0) - 2(2, 4, -1, 0) = (-2, -9, 6, 0)$, so $\mathbf p = (1 - 2\phi,\; 1 - 9\phi,\; 6\phi,\; 0)$.
+2. The tightest constraint is $p_{CD} \ge 0$: $\phi \le 1/9$. Half of it, $\phi = 1/18$, gives $\mathbf p = (8/9,\; 1/2,\; 1/3,\; 0)$.
+3. Against ALLC only $CC$ and $DC$ occur: $\Pr(CC) = p_{DC}/(1 - p_{CC} + p_{DC}) = \tfrac13\big/\tfrac49 = 3/4$.
+4. $s_X = 3\cdot\tfrac34 + 5\cdot\tfrac14 = 3.5$ and $s_Y = 3\cdot\tfrac34 + 0\cdot\tfrac14 = 2.25$.
+5. Check: $s_X - 1 = 2.5 = 2\,(s_Y - 1)$. With $\chi = 3$ (Section 9.7) the cooperator got only $1.91$.
+</details>
+
+---
+
+### Exercise 16 · A golden threshold (Chapter 06)
+
+In the decaying-resource game of Section 6.7, keep $R_1 = 3$, $S_1 = 0$, $T_1 = 4$, $P_1 = 2$ but use $R_0 = 3$, $S_0 = 1$, $T_0 = 0$, $P_0 = 0$. Find the interior rest point and $\varepsilon_{crit}$.
+
+<details><summary>Solution</summary>
+
+1. Incentives: $\Delta^1_L = 1$, $\Delta^1_H = 2$, $\delta^0_L = 3$, $\delta^0_H = 1$; both corners are unstable.
+2. $g(x,n) = (1-n)\bigl[3x + (1-x)\bigr] - n\bigl[x + 2(1-x)\bigr] = (1-n)(1+2x) - n(2-x)$.
+3. $G(x) = g(x,x) = (1-x)(1+2x) - x(2-x) = 1 - x - x^2$, so $x^\ast = (\sqrt5 - 1)/2 \approx 0.618$, the golden-ratio conjugate. $G'(x^\ast) = -1 - 2x^\ast < 0$, so a Hopf bifurcation is possible.
+4. $g_x = 2(1-n) + n = 2 - n$, which is $2 - x^\ast = (5 - \sqrt5)/2$ at the rest point. Since $x^{\ast2} = 1 - x^\ast$, $x^\ast(1 - x^\ast) = 2x^\ast - 1 = \sqrt5 - 2$.
+5. $\varepsilon_{crit} = (\sqrt5 - 2)\cdot\dfrac{5 - \sqrt5}{2} = \dfrac{7\sqrt5 - 15}{2} \approx 0.326$.
+6. Numerically, the late range of $x(t)$ is about $0.56$ for $\varepsilon = 0.3$ and zero for $\varepsilon = 0.35$.
+</details>
+
+---
+
+### Exercise 17 · Why well-mixed populations never favour cooperation (Chapter 09)
+
+On the complete graph with $N$ vertices, compute the coalescence times and $(b/c)^\ast$ by hand.
+
+<details><summary>Solution</summary>
+
+1. By symmetry all $\tau_{ij}$ with $i \ne j$ are equal, say to $\tau$. From $i$, a step lands on $j$ with probability $1/(N-1)$ and elsewhere otherwise. So $\tau = 1 + \tfrac12\cdot 2\cdot\dfrac{N-2}{N-1}\,\tau$, which gives $\tau = N - 1$.
+2. Let $r_n$ be the probability that an $n$-step walk is back at its start: $r_0 = 1$, $r_1 = 0$, $r_{n+1} = (1 - r_n)/(N-1)$. So $r_2 = \dfrac{1}{N-1}$ and $r_3 = \dfrac{N-2}{(N-1)^2}$.
+3. $t_n = (N-1)(1 - r_n)$: $t_1 = N - 1$, $t_2 = N - 2$, $t_3 = N - 1 - \dfrac{N-2}{N-1}$.
+4. $t_3 - t_1 = -\dfrac{N-2}{N-1} < 0$, so $(b/c)^\ast = t_2/(t_3 - t_1) = -(N-1)$. The value is negative for every $N$: only spite can be favoured. For $N = 7$, `critical_benefit_cost(complete_graph(7))` returns $-6$.
+</details>
