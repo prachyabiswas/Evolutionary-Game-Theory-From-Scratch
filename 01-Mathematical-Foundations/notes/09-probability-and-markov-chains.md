@@ -204,6 +204,60 @@ The threshold can be checked against one natural class of mutants. Let X coopera
 
 *Figure 10. (a) Long-run payoffs of a ZD player against 300 random memory-one co-players ($T = 5$, $R = 3$, $P = 1$, $S = 0$). The grey region is the set of feasible payoff pairs and the dotted line is $s_X = s_Y$. Extortioner ($\chi = 3$, $\mathbf p = (11/13, 1/2, 7/26, 0)$): points on $s_X - 1 = 3(s_Y - 1)$. Equalizer ($\mathbf p = (0.9, 0.7, 0.2, 0.1)$): points on $s_Y = 2$. (b) Gain functions of three multiplayer games (Chapter 02, Section 2.6); filled circles are stable interior rest points, open circles unstable.*
 
+## 9.8 Games on any graph: coalescence times (paper 18)
+
+Allen et al. (2017, paper 18) give an exact condition for cooperation on any population structure, under weak selection. Individuals sit on the vertices of a graph with edge weights $w_{ij}$. Each plays with its neighbours and keeps the edge-weighted average payoff $f_i$, which sets its reproductive rate $F_i = 1 + \delta f_i$. Under **Death–Birth updating**, a random individual dies, and a neighbour $j$ is chosen with probability proportional to $w_{ij}F_j$ to place its offspring (or its strategy) in the vacancy.
+
+**Step 1: random walks.** A step from $i$ goes to $j$ with probability $p_{ij} = w_{ij}/w_i$, where $w_i = \sum_k w_{ik}$. The stationary distribution of this walk is $\pi_i = w_i/\sum_k w_k$.
+
+**Step 2: coalescence times.** Tracing ancestry backwards, two lineages move like random walks until they meet. The expected meeting time $\tau_{ij}$ of walks started at $i$ and $j$ solves
+
+```math
+\tau_{ij} = 1 + \tfrac12\sum_k\bigl(p_{ik}\tau_{kj} + p_{jk}\tau_{ik}\bigr) \quad (i \ne j), \qquad \tau_{ii} = 0 ,
+```
+
+one linear system with $N(N-1)/2$ unknowns, since $\tau_{ij} = \tau_{ji}$ (`coalescence_times`). The paper shows that $\tau_{ij}$ also equals the expected total time during which $i$ and $j$ hold different strategies. Let $t_n = \sum_{i,j}\pi_i\,p^{(n)}_{ij}\,\tau_{ij}$ be the coalescence time of the two ends of an $n$-step walk started from $\pi$.
+
+**Step 3: the condition.** In the donation game (cooperators pay $c$ and give $b$), cooperation is favoured over defection, $\rho_C > 1/N > \rho_D$, if and only if
+
+```math
+-c\,(T - t_0) + b\,(T - t_1) > -c\,(T - t_2) + b\,(T - t_3),
+```
+
+where $T$ is the time to absorption and $t_0 = 0$. In words, a cooperator must earn more than an individual two steps away, because two-step neighbours compete with it for each vacancy. $T$ cancels, leaving $b(t_3 - t_1) > c\,t_2$. If $t_3 > t_1$,
+
+```math
+\frac bc > \left(\frac bc\right)^{\!\ast} = \frac{t_2}{t_3 - t_1}.
+```
+
+A negative value ($t_3 < t_1$) means that cooperation cannot be favoured and only spite can. An infinite value ($t_3 = t_1$) means neither can. This happens on stars and complete bipartite graphs, where all walks of odd length are equivalent.
+
+**Step 4: graphs with symmetry.** On a vertex-transitive graph the result simplifies to
+
+```math
+\left(\frac bc\right)^{\!\ast} = \frac{N - 2}{N/\kappa - 2},
+```
+
+where $\kappa = 1/\sum_j p_{ij}^2$ is the Simpson degree, equal to the degree $k$ for unweighted regular graphs (their Eq. 45). For large $N$ this tends to $k$: the well-known rule $b/c > k$. A cycle ($k = 2$) gives $2(N-2)/(N-4)$, and a complete graph gives $-(N-1)$, so a well-mixed population never favours cooperation. `critical_benefit_cost` reproduces both formulas exactly (Figure 11b).
+
+**Worked examples**, computed with `critical_benefit_cost`:
+
+| Graph | $(b/c)^\ast$ here | Paper |
+|---|---|---|
+| triangle | $-2$ | $-2$ |
+| path of 3 (a star) | $\infty$ | $\infty$ |
+| path of 4 | $4$ | the only size-4 graph with a positive value |
+| star with 3 leaves; cycle of 4 | $\infty$; $\infty$ | two size-4 graphs with infinite value |
+| triangle with a pendant; diamond; complete graph of 4 | $-6.80$; $-3.99$; $-3$ | three size-4 graphs with negative values |
+| two stars joined at their hubs | $2.67$, $2.54$, $2.52$ for 10, 40, 80 leaves each | $5/2$ for many leaves |
+| three stars whose hubs form a triangle | $2.31$, $2.08$, $2.04$ for 10, 40, 80 leaves each | $(3m-1)/(2m-2) = 2$ for many leaves |
+
+A star on its own cannot support cooperation, but joining stars at their hubs can (Figure 11a). Allen et al. explain this with the probability $p_i = \sum_j p_{ij}p_{ji}$ that a neighbour chosen by $i$ chooses $i$ back: cooperation does best where such pairwise ties are strong.
+
+![Cooperation on graphs](../figures/fig11_graphs.png)
+
+*Figure 11. (a) The critical benefit-to-cost ratio of joined stars approaches the limits reported by Allen et al. (dashed) as the number of leaves grows. (b) Cycle graphs: the exact coalescence-time result (dots) agrees with the transitive formula $(N-2)/(N/2-2)$ (line) and tends to $k = 2$.*
+
 ## Key takeaways
 
 - Stationary distributions solve $\pi = \pi P$; for birth–death chains, detailed balance gives them in closed form.
@@ -211,5 +265,6 @@ The threshold can be checked against one natural class of mutants. Let X coopera
 - The Fermi rule compares with a model, the aspiration rule with a target; both are logistic functions.
 - Repeated games between memory-one strategies are four-state Markov chains.
 - A zero-determinant strategy makes $\alpha s_X + \beta s_Y + \gamma = 0$ hold against every co-player; evolution favours the generous ones over extortioners.
+- On any graph, Death–Birth updating favours cooperation when $b/c > t_2/(t_3 - t_1)$, computed from coalescence times of random walks.
 
-**Code.** `foundations.markov`: `stationary_distribution`, `fixation_probability`, `birth_death_stationary`, `fermi`, `aspiration_switch`, `pairwise_comparison_rates`, `aspiration_rates`, `memory_one_payoffs`, `zd_strategy`, `zd_phi_max`, `equalizer_strategy`, `equalizer_score`, `weak_selection_robust`. **Tests.** `tests/test_markov_learning.py`, `tests/test_zd_multiplayer.py` (ZD part).
+**Code.** `foundations.markov`: `stationary_distribution`, `fixation_probability`, `birth_death_stationary`, `fermi`, `aspiration_switch`, `pairwise_comparison_rates`, `aspiration_rates`, `memory_one_payoffs`, `zd_strategy`, `zd_phi_max`, `equalizer_strategy`, `equalizer_score`, `weak_selection_robust`; `foundations.graphs`: `coalescence_times`, `walk_coalescence_time`, `critical_benefit_cost`, `transitive_benefit_cost`. **Tests.** `tests/test_markov_learning.py`, `tests/test_zd_multiplayer.py` (ZD part), `tests/test_feedback_graphs.py` (graph part).
