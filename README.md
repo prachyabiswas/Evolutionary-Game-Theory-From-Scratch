@@ -1,6 +1,7 @@
 
 
 
+
 # Evolutionary Game Theory From Scratch
 
 A structured, from-the-ground-up study of evolutionary game theory (EGT), built toward original research. The path starts with differential equations and classical game theory, moves through replicator dynamics, evolutionary stability and strategy update rules, and continues to social dilemmas, structured populations, optional and multi-player games, and learning agents.
