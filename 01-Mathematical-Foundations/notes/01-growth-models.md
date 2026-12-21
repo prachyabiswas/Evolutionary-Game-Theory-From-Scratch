@@ -1,3 +1,4 @@
+
 # 01 · Growth Models
 
 **Goal.** Solve the two growth laws every population model is built on, and see that the replicator equation for two strategies is one of them.
