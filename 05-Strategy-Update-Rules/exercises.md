@@ -12,9 +12,7 @@ A player who revises copies a random player with a probability proportional to *
 
 Insert the protocol into the mean dynamic:
 
-```math
-\dot x_j = \sum_i x_i x_j f_j - x_j \sum_i x_i f_i = x_j f_j - x_j \bar f = x_j (f_j - \bar f) .
-```
+$\dot x_j = \sum_i x_i x_j f_j - x_j \sum_i x_i f_i = x_j f_j - x_j \bar f = x_j (f_j - \bar f)$.
 
 The replicator equation once more. In Section 1.2 players looked only at their own payoff, here they look only at the payoff of the model, and proportional imitation uses both. The mean dynamics cannot tell these three behaviours apart; individual data could.
 
@@ -30,9 +28,7 @@ In a dilemma with $D_g = D_r = 0.05$ players follow the Fermi rule with $K = 0.1
 
 $h = -0.05$ is constant and $\beta = 10$, so $\dot x = -x(1-x) \tanh(0.25)$ with $\tanh(0.25) = 0.245$. The logit $\ln \frac{x}{1-x}$ falls from $\ln 99$ to $-\ln 99$ at this rate:
 
-```math
-t = \frac{2 \ln 99}{0.245} = \frac{9.19}{0.245} = 37.5 .
-```
+$t = \frac{2 \ln 99}{0.245} = \frac{9.19}{0.245} = 37.5$.
 
 For $K \to 0$ the factor $\tanh$ becomes 1 and $t = 9.19$. The dilemma is weak, but with sharp comparison players react to it as if it were strong.
 
@@ -62,9 +58,7 @@ Players of the Prisoner's Dilemma with $(R, S, T, P) = (3, 0, 4, 1)$ follow aspi
 
 At $x = \frac{1}{2}$ cooperators earn $(3 + 0)/2 = 1.5$ and defectors $(4 + 1)/2 = 2.5$. Section 3.2 gives
 
-```math
-x^\ast \approx \frac{1}{2} + \frac{0.1}{8} (1.5 - 2.5) = 0.4875 .
-```
+$x^\ast \approx \frac{1}{2} + \frac{0.1}{8} (1.5 - 2.5) = 0.4875$.
 
 The numerical rest point is $0.4875$. To first order in $\omega$ the level does not matter, so a change to 2.5 has almost no effect.
 

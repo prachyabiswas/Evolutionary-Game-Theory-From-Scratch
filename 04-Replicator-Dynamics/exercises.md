@@ -28,9 +28,7 @@ Consider zero-sum Rock–Paper–Scissors ($a = b$) in discrete generations of l
 
 At the centre all payoffs are 0, so the linearisation of the map is $I + hJ$, where $J$ is the Jacobian of the replicator equation. Its eigenvalues are $\lambda = \pm i a/\sqrt 3$ (Section 5.2 with $a = b$). The map has the eigenvalues $1 + h\lambda$ with modulus
 
-```math
-\lvert 1 + h \lambda \rvert = \sqrt{1 + \frac{h^2 a^2}{3}} \gt 1 .
-```
+$\lvert 1 + h \lambda \rvert = \sqrt{1 + \frac{h^2 a^2}{3}} \gt 1$.
 
 Perturbations grow by this factor in every generation. The differential equation has closed orbits, the map spirals outwards. The effect is of second order in $h$, so it is invisible for short runs and decisive for long ones.
 
@@ -63,9 +61,7 @@ Use $r_i = a_{i3} - a_{33}$ and $B_{ij} = a_{ij} - a_{3j}$.
 - $r_1 = -4$, $r_2 = 5$.
 - $B_{11} = 0 + 1 = 1$, $B_{12} = 6 - 3 = 3$, $B_{21} = -3 + 1 = -2$, $B_{22} = 0 - 3 = -3$.
 
-```math
-\dot y_1 = y_1 (-4 + y_1 + 3 y_2), \qquad \dot y_2 = y_2 (5 - 2 y_1 - 3 y_2) .
-```
+$\dot y_1 = y_1 (-4 + y_1 + 3 y_2), \qquad \dot y_2 = y_2 (5 - 2 y_1 - 3 y_2)$.
 
 Adding the two brackets at a rest point gives $1 - y_1 = 0$, so $y_1 = 1$ and then $y_2 = 1$. The shares are $x = (1, 1, 1)/3$, as expected.
 
@@ -81,9 +77,7 @@ In the Stag Hunt with $(R, S, T, P) = (4, 0, 3, 2)$ the population starts with 7
 
 $D_g = -1$, $D_r = 2$, $x^\ast = 2/3$ and $h(x) = x - 2(1-x) = 3x - 2$. The time function of Section 4.3 is
 
-```math
-T(x) = -\frac{\ln x}{2} - \ln(1-x) + \frac{3}{2} \ln \lvert 3x - 2 \rvert .
-```
+$T(x) = -\frac{\ln x}{2} - \ln(1-x) + \frac{3}{2} \ln \lvert 3x - 2 \rvert$.
 
 - $T(0.99) = 0.0050 + 4.6052 + 1.5 \ln 0.97 = 4.5645$.
 - $T(0.70) = 0.1783 + 1.2040 + 1.5 \ln 0.10 = -2.0716$.
@@ -144,9 +138,7 @@ Take the Hawk–Dove game with $0 \lt V \lt C$. (a) Show that with two roles the
 
 (a) $\alpha = \frac{V-C}{2} - 0 - V + \frac{V}{2} = -\frac{C}{2}$, and $\beta = \alpha$ because $B = A^\top$. With $x^\ast = y^\ast = V/C$,
 
-```math
-\lambda = \pm x^\ast (1 - x^\ast) \frac{C}{2} = \pm \frac{V}{C} \cdot \frac{C - V}{C} \cdot \frac{C}{2} = \pm \frac{V (C-V)}{2C} .
-```
+$\lambda = \pm x^\ast (1 - x^\ast) \frac{C}{2} = \pm \frac{V}{C} \cdot \frac{C - V}{C} \cdot \frac{C}{2} = \pm \frac{V (C-V)}{2C}$.
 
 For $V = 2$, $C = 3$ this is $\pm 1/3$. The stable direction is $x = y$, the unstable one is $x = -y$: the populations drift apart into different roles.
 
