@@ -30,7 +30,7 @@ Every module pairs the mathematics, derived step by step, with Python simulation
 | 07 | [Social Dilemmas and Reciprocity](07-Social-Dilemmas-and-Reciprocity) | Five rules, equivalent payoff matrices, universal scaling, social efficiency deficit, memory-one strategies, stochastic games, reputation | Complete |
 | 08 | [Evolutionary Graph Theory and Spatial Games](08-Evolutionary-Graph-Theory-and-Spatial-Games) | Amplifiers, lattices, pair approximation, critical ratio on any graph, heterogeneous and multilayer networks, experiments | Complete |
 | 09 | [Optional and Multi-Player Games](09-Optional-and-Multi-Player-Games) | Gain function, synergy and discounting, collective risk, loners, punishment and exit, feedback with resources, spatial optional games | Complete |
-| 10 | Learning Dynamics and AI Agents | Selection-mutation, Hedge and EXP3 as discrete replicator dynamics, reinforcement learning agents | Planned |
+| 10 | [Learning Dynamics and AI Agents](10-Learning-Dynamics-and-AI-Agents) | Replicator-mutator, Hedge and EXP3, regret, Q-learning, temporal-difference learning, hybrid populations, empirical games, language models | Complete |
 | 11 | Research Projects | Reproductions of published models, extensions and original research questions | Planned |
 
 ## Repository Structure
