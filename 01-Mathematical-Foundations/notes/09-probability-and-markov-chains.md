@@ -209,7 +209,7 @@ The threshold can be checked against one natural class of mutants. Let X coopera
 
 ![ZD strategies and multiplayer gain functions](../figures/fig10_zd_and_multiplayer.png)
 
-**Figure 10.** (a) Long-run payoffs of a ZD player against 300 random memory-one co-players ($T = 5$, $R = 3$, $P = 1$, $S = 0$). The grey region is the set of feasible payoff pairs and the dotted line is $s_X = s_Y$. Extortioner ($\chi = 3$, $\mathbf p = (11/13, 1/2, 7/26, 0)$): points on $s_X - 1 = 3(s_Y - 1)$. Equalizer ($\mathbf p = (0.9, 0.7, 0.2, 0.1)$): points on $s_Y = 2$. (b) Gain functions of three multiplayer games (Chapter 02, Section 2.6); filled circles are stable interior rest points, open circles unstable.
+**Figure 10.** (a) Long-run payoffs of a ZD player against 300 random memory-one co-players ($T = 5$, $R = 3$, $P = 1$, $S = 0$). The grey region is the set of feasible payoff pairs and the dotted line is $s_X = s_Y$. Extortioner with $\chi = 3$ and $\mathbf p = (11/13, 1/2, 7/26, 0)$: points on $s_X - 1 = 3(s_Y - 1)$. Equalizer with $\mathbf p = (0.9, 0.7, 0.2, 0.1)$: points on $s_Y = 2$. (b) Gain functions of three multiplayer games (Chapter 02, Section 2.6); filled circles are stable interior rest points, open circles unstable.
 
 ## 9.8 Games on any graph: coalescence times (paper 18)
 
@@ -223,7 +223,7 @@ Allen et al. (2017, paper 18) give an exact condition for cooperation on any pop
 \tau_{ij} = 1 + \tfrac12\sum_k\bigl(p_{ik}\tau_{kj} + p_{jk}\tau_{ik}\bigr) \quad (i \ne j), \qquad \tau_{ii} = 0 ,
 ```
 
-one linear system with $N(N-1)/2$ unknowns, since $\tau_{ij} = \tau_{ji}$ (`coalescence_times`). The paper shows that $\tau_{ij}$ also equals the expected total time during which $i$ and $j$ hold different strategies. Let $t_n = \sum_{i,j}\pi_i\thinspace p^{(n)}_{ij}\thinspace \tau_{ij}$ be the coalescence time of the two ends of an $n$-step walk started from $\pi$.
+one linear system with $N(N-1)/2$ unknowns, since $\tau_{ij} = \tau_{ji}$ (`coalescence_times`). The paper shows that $\tau_{ij}$ also equals the expected total time during which $i$ and $j$ hold different strategies. Let $t_n = \sum_{i,j}\pi_i\thinspace p_{ij}^{(n)} \tau_{ij}$ be the coalescence time of the two ends of an $n$-step walk started from $\pi$.
 
 **Step 3: the condition.** In the donation game (cooperators pay $c$ and give $b$), cooperation is favoured over defection, $\rho_C \gt 1/N \gt \rho_D$, if and only if
 
