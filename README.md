@@ -29,7 +29,7 @@ Every module pairs the mathematics, derived step by step, with Python simulation
 | 06 | [Finite Populations](06-Finite-Populations) | Moran process, fixation probabilities and times, one-third law, mutation-selection balance, small-mutation limit, diffusion limit | Complete |
 | 07 | [Social Dilemmas and Reciprocity](07-Social-Dilemmas-and-Reciprocity) | Five rules, equivalent payoff matrices, universal scaling, social efficiency deficit, memory-one strategies, stochastic games, reputation | Complete |
 | 08 | [Evolutionary Graph Theory and Spatial Games](08-Evolutionary-Graph-Theory-and-Spatial-Games) | Amplifiers, lattices, pair approximation, critical ratio on any graph, heterogeneous and multilayer networks, experiments | Complete |
-| 09 | Optional and Multi-Player Games | Loner strategy, public goods game, Snowdrift and other multi-player dilemmas, nonlinear payoffs | Planned |
+| 09 | [Optional and Multi-Player Games](09-Optional-and-Multi-Player-Games) | Gain function, synergy and discounting, collective risk, loners, punishment and exit, feedback with resources, spatial optional games | Complete |
 | 10 | Learning Dynamics and AI Agents | Selection-mutation, Hedge and EXP3 as discrete replicator dynamics, reinforcement learning agents | Planned |
 | 11 | Research Projects | Reproductions of published models, extensions and original research questions | Planned |
 
