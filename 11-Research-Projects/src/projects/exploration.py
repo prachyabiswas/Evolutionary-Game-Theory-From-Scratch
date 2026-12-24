@@ -1,0 +1,73 @@
+"""Project C: voluntary participation with exploration, on a lattice and in a mixed population.
+
+Cooperators, defectors and loners play an optional Prisoner's Dilemma. If one player of a pair is a
+loner, both receive sigma. With probability mu an update is a random choice instead of imitation.
+
+The third strategy decides which question is asked:
+
+- "loner"     voluntary game
+- "defector"  compulsory game with a second name for defection, so that exploration brings in as many
+              cooperators (one third) as in the voluntary game: the fair control
+- None        compulsory game with two strategies
+"""
+
+from __future__ import annotations
+
+import numpy as np
+from scipy.integrate import solve_ivp
+
+from spatial import networks, simulate
+
+
+def dilemma(b: float, sigma: float = 0.3, third: str | None = "loner") -> np.ndarray:
+    """Payoffs of cooperator, defector and the third strategy with R = 1, T = b, S = P = 0."""
+    A = np.array([[1.0, 0.0, sigma], [b, 0.0, sigma], [sigma, sigma, sigma]])
+    if third == "loner":
+        return A
+    return A[:2, :2] if third is None else A[:2, :2][np.ix_([0, 1, 1], [0, 1, 1])]
+
+
+def velocity(x, A, mu: float, K: float = 0.1, degree: int = 4) -> np.ndarray:
+    """Mean dynamics of imitation with exploration; payoffs are totals over ``degree`` co-players."""
+    x = np.asarray(x, dtype=float)
+    f = degree * np.asarray(A) @ x / K
+    pull = np.tanh((f[:, None] - f[None]) / 2) @ x
+    return (1 - mu) * x * pull + mu * (1 / len(x) - x)
+
+
+def mixed_population(b: float, mu: float, sigma: float = 0.3, K: float = 0.1, third: str | None = "loner",
+                     t_end: float = 4000.0, points: int = 8001) -> np.ndarray:
+    """Shares over time in an infinite mixed population, started from equal shares."""
+    A = dilemma(b, sigma, third)
+    x0 = np.linspace(1.3, 0.7, len(A)) / len(A)               # not exactly equal, to avoid resting on a saddle
+    sol = solve_ivp(lambda _t, x: velocity(x, A, mu, K), (0, t_end), x0, rtol=1e-8, atol=1e-10,
+                    t_eval=np.linspace(0, t_end, points), method="LSODA")
+    return sol.y.T
+
+
+def lattice(b: float, mu: float, sigma: float = 0.3, K: float = 0.1, third: str | None = "loner", L: int = 100,
+            sweeps: int = 3000, seed: int = 0) -> np.ndarray:
+    """Shares after every sweep on a square lattice, from a random initial state."""
+    A = dilemma(b, sigma, third)
+    start = np.random.default_rng(seed).integers(0, len(A), L * L)
+    return simulate.imitation(networks.square_lattice(L), A, start, K=K, sweeps=sweeps, mutation=mu, seed=seed)[0]
+
+
+def welfare(b: float, mu: float, sigma: float = 0.3, K: float = 0.1, third: str | None = "loner", L: int = 100,
+            sweeps: int = 1000, snapshots: int = 30, gap: int = 40, seed: int = 0) -> float:
+    """Mean payoff per interaction on the lattice, averaged over snapshots after a warm-up."""
+    A, graph = dilemma(b, sigma, third), networks.square_lattice(L)
+    state = np.random.default_rng(seed).integers(0, len(A), L * L)
+    total = 0.0
+    for k in range(-1, snapshots):
+        _, state = simulate.imitation(graph, A, state, K=K, sweeps=sweeps if k < 0 else gap, mutation=mu, seed=seed + 7919 * (k + 2))
+        if k >= 0:
+            s = state.reshape(L, L)
+            total += np.mean([A[s, np.roll(s, shift, axis)].mean() for axis in (0, 1) for shift in (1, -1)])
+    return float(total / snapshots)
+
+
+def late_mean(path, fraction: float = 0.3) -> np.ndarray:
+    """Mean shares over the last part of a run."""
+    path = np.asarray(path)
+    return path[int((1 - fraction) * len(path)):].mean(axis=0)
