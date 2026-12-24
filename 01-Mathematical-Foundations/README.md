@@ -6,7 +6,7 @@ The module goes beyond a standard ODE primer in one respect. It is organised aro
 
 ![Hopf bifurcation in a delayed Snowdrift game](figures/fig05_delay_hopf.png)
 
-*A result derived in Chapter 07. When payoffs are observed with a delay, stable coexistence in the Snowdrift game breaks down at a critical delay. In closed form it is $\tau_c = \frac{\pi}{2}\left(1/D_g + 1/\lvert D_r\rvert\right)$, which simulation confirms.*
+**A result derived in Chapter 07.** When payoffs are observed with a delay, stable coexistence in the Snowdrift game breaks down at a critical delay. In closed form it is $\tau_c = \frac{\pi}{2}\left(1/D_g + 1/\lvert D_r\rvert\right)$, which simulation confirms.
 
 ## Learning outcomes
 

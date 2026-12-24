@@ -31,7 +31,7 @@ A = \begin{pmatrix} a & b \\ c & d \end{pmatrix},
 the characteristic equation $\det(A - \lambda I) = 0$ expands to
 
 ```math
-\lambda^2 - \tau\lambda + \Delta = 0, \qquad \tau = a + d = \operatorname{tr} A,\quad \Delta = ad - bc = \det A,
+\lambda^2 - \tau\lambda + \Delta = 0, \qquad \tau = a + d = \mathrm{tr}\,A,\quad \Delta = ad - bc = \det A,
 ```
 
 so
@@ -42,19 +42,19 @@ so
 
 | Condition | Eigenvalues | Rest point |
 |---|---|---|
-| $\Delta < 0$ | real, opposite signs | **saddle** (always unstable) |
-| $\Delta > 0,\ \tau^2 > 4\Delta$ | real, same sign | **node**: stable if $\tau < 0$, unstable if $\tau > 0$ |
-| $\Delta > 0,\ \tau^2 < 4\Delta$ | complex pair $\alpha \pm i\omega$ with $\alpha = \tau/2$ | **spiral**: stable if $\tau < 0$, unstable if $\tau > 0$ |
-| $\Delta > 0,\ \tau = 0$ | purely imaginary $\pm i\sqrt{\Delta}$ | **center**: closed orbits |
+| $\Delta \lt 0$ | real, opposite signs | **saddle** (always unstable) |
+| $\Delta \gt 0,\ \tau^2 \gt 4\Delta$ | real, same sign | **node**: stable if $\tau \lt 0$, unstable if $\tau \gt 0$ |
+| $\Delta \gt 0,\ \tau^2 \lt 4\Delta$ | complex pair $\alpha \pm i\omega$ with $\alpha = \tau/2$ | **spiral**: stable if $\tau \lt 0$, unstable if $\tau \gt 0$ |
+| $\Delta \gt 0,\ \tau = 0$ | purely imaginary $\pm i\sqrt{\Delta}$ | **center**: closed orbits |
 | $\Delta = 0$ | a zero eigenvalue | a line of rest points (degenerate) |
 
-The stability rule is short: **the origin is asymptotically stable if and only if $\tau < 0$ and $\Delta > 0$.** This is the two-dimensional Routh–Hurwitz criterion (Chapter 04).
+The stability rule is short: **the origin is asymptotically stable if and only if $\tau \lt 0$ and $\Delta \gt 0$.** This is the two-dimensional Routh–Hurwitz criterion (Chapter 04).
 
 For complex eigenvalues $\alpha \pm i\omega$, solutions behave like $e^{\alpha t}(\cos \omega t,\ \sin \omega t)$. The real part sets growth or decay and the imaginary part sets the rotation speed, with period $2\pi/\omega$.
 
 ![Linear phase portraits](../figures/fig03_linear_phase_portraits.png)
 
-*Figure 3. The four generic pictures: saddle, node, spiral and center, with their trace and determinant.*
+**Figure 3.** The four generic pictures: saddle, node, spiral and center, with their trace and determinant.
 
 ## 3.3 Worked examples
 
@@ -93,7 +93,7 @@ Whether a model cycles, converges or diverges near a center is decided by terms 
 ## Key takeaways
 
 - $\dot{\mathbf x} = A\mathbf x$ is solved by eigenvalues and eigenvectors.
-- Trace and determinant classify the origin: saddle ($\Delta<0$), node or spiral ($\Delta>0$), stable iff $\tau<0<\Delta$.
+- Trace and determinant classify the origin: saddle ($\Delta \lt 0$), node or spiral ($\Delta \gt 0$), stable iff $\tau \lt 0 \lt \Delta$.
 - Centers are knife-edge cases; small model changes turn them into spirals.
 
 **Code.** `foundations.stability.classify_2d`. **Tests.** `test_classify_2d`.

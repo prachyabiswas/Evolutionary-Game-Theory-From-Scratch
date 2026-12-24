@@ -6,10 +6,10 @@
 
 Let $\mathbf x^\ast$ be a rest point of $\dot{\mathbf x} = F(\mathbf x)$ and $V$ a continuously differentiable function on a neighbourhood $U$ of $\mathbf x^\ast$ with
 
-1. $V(\mathbf x^\ast) = 0$ and $V(\mathbf x) > 0$ for $\mathbf x \ne \mathbf x^\ast$,
+1. $V(\mathbf x^\ast) = 0$ and $V(\mathbf x) \gt 0$ for $\mathbf x \ne \mathbf x^\ast$,
 2. $\dot V(\mathbf x) = \nabla V(\mathbf x)\cdot F(\mathbf x) \le 0$ on $U$.
 
-Then $\mathbf x^\ast$ is **stable**. If moreover $\dot V < 0$ for $\mathbf x \ne \mathbf x^\ast$, it is **asymptotically stable**. If $\dot V = 0$ everywhere, $V$ is a **constant of motion**: trajectories stay on level sets of $V$, and near $\mathbf x^\ast$ these are closed curves, so the motion is periodic.
+Then $\mathbf x^\ast$ is **stable**. If moreover $\dot V \lt 0$ for $\mathbf x \ne \mathbf x^\ast$, it is **asymptotically stable**. If $\dot V = 0$ everywhere, $V$ is a **constant of motion**: trajectories stay on level sets of $V$, and near $\mathbf x^\ast$ these are closed curves, so the motion is periodic.
 
 **LaSalle's invariance principle** sharpens the weak case. If $\dot V \le 0$, trajectories approach the largest invariant set contained in $\lbrace \dot V = 0 \rbrace$.
 
@@ -31,7 +31,7 @@ D_{\mathrm{KL}}(p \Vert x) = \sum_{i:\,p_i>0} p_i \ln\frac{p_i}{x_i}.
 
 **Claim:** $D_{\mathrm{KL}}(p\Vert x) \ge 0$, with equality only at $x = p$ (on the support of $p$).
 *Proof.* $-\ln$ is strictly convex, so by Jensen's inequality
-$D = \sum p_i\bigl(-\ln \tfrac{x_i}{p_i}\bigr) \ge -\ln \sum p_i \tfrac{x_i}{p_i} = -\ln \sum_{p_i>0} x_i \ge -\ln 1 = 0$. $\square$
+$D = \sum p_i\bigl(-\ln \tfrac{x_i}{p_i}\bigr) \ge -\ln \sum p_i \tfrac{x_i}{p_i} = -\ln \sum_{p_i \gt 0} x_i \ge -\ln 1 = 0$. $\square$
 
 It is not a distance (it is not symmetric), but it behaves like one near $p$. Its second-order expansion is $D \approx \tfrac12\sum_i (x_i - p_i)^2/p_i$.
 
@@ -45,7 +45,7 @@ It is not a distance (it is not symmetric), but it behaves like one near $p$. It
 
 The $\ln p_i$ terms are constant, and $\frac{d}{dt}\ln x_i = \dot x_i/x_i = f_i - \bar f$ by the replicator equation.
 
-**Step 2: use the ESS condition.** A state $p$ is an evolutionarily stable state (Module 03) exactly when $p^\top A x > x^\top A x$ for all $x \ne p$ near $p$. Then $\frac{d}{dt}D < 0$ near $p$.
+**Step 2: use the ESS condition.** A state $p$ is an evolutionarily stable state (Module 03) exactly when $p^\top A x \gt x^\top A x$ for all $x \ne p$ near $p$. Then $\frac{d}{dt}D \lt 0$ near $p$.
 
 **Result (Hofbauer & Sigmund 1998).** If $p$ is an ESS, $D_{\mathrm{KL}}(p\Vert x)$ is a strict local Lyapunov function, and $p$ is asymptotically stable under the replicator dynamics. If $p$ is an interior ESS, this holds on the whole interior of the simplex, so $p$ attracts every interior trajectory.
 
@@ -75,9 +75,9 @@ For the generalised game of Chapter 04, the reference state is $p = (1/3,1/3,1/3
 
 | Case | Behaviour of $x_1x_2x_3$ | Long-run outcome (Figure 4) |
 |---|---|---|
-| $a > b$ | increases | converges to the mixed equilibrium |
+| $a \gt b$ | increases | converges to the mixed equilibrium |
 | $a = b$ | constant | closed orbits around it |
-| $a < b$ | decreases | approaches the boundary (heteroclinic cycle) |
+| $a \lt b$ | decreases | approaches the boundary (heteroclinic cycle) |
 
 ## 5.6 Beyond the replicator equation: Fenchel coupling and recurrence
 
@@ -91,7 +91,7 @@ Weitz et al. (2016, paper 36) couple a social dilemma to an environmental state 
 A(n) = (1-n)\begin{pmatrix} T & P \\ R & S \end{pmatrix} + n\begin{pmatrix} R & S \\ T & P \end{pmatrix},
 ```
 
-with rows and columns ordered (C, D). When the environment is rich the game is a Prisoner's Dilemma ($T > R > P > S$); when it is poor the roles are swapped and cooperation dominates. Cooperators enhance the environment at rate $\theta$ and defectors degrade it at rate one. Strategies change faster than the environment, by a factor $1/\varepsilon$:
+with rows and columns ordered (C, D). When the environment is rich the game is a Prisoner's Dilemma ($T \gt R \gt P \gt S$); when it is poor the roles are swapped and cooperation dominates. Cooperators enhance the environment at rate $\theta$ and defectors degrade it at rate one. Strategies change faster than the environment, by a factor $1/\varepsilon$:
 
 ```math
 \varepsilon\,\dot x = x(1-x)\,g(x,n), \qquad \dot n = n(1-n)\bigl[(1+\theta)x - 1\bigr].
@@ -123,11 +123,11 @@ Integrating,
 F(x) = -\frac{\ln x}{a} - \frac{\theta\ln(1-x)}{a+b} + \frac{(1+\theta)a + b}{a(a+b)}\ln(a+bx), \qquad H(x,n) = \ln\bigl(n(1-n)\bigr) - \varepsilon F(x),
 ```
 
-and $H$ is constant along every orbit (it needs $P > S$ and $T > R$, so that $a > 0$ and $a + b = T - R > 0$). When $b = 0$ the last term drops out and $F(x) = -\bigl[\ln x + \theta\ln(1-x)\bigr]/a$. Weitz et al. prove in their supplementary material that a constant of motion exists; the explicit form above is our own derivation, and the test `test_constant_of_motion_is_conserved` confirms it to $10^{-8}$ along RK4 orbits.
+and $H$ is constant along every orbit (it needs $P \gt S$ and $T \gt R$, so that $a \gt 0$ and $a + b = T - R \gt 0$). When $b = 0$ the last term drops out and $F(x) = -\bigl[\ln x + \theta\ln(1-x)\bigr]/a$. Weitz et al. prove in their supplementary material that a constant of motion exists; the explicit form above is our own derivation, and the test `test_constant_of_motion_is_conserved` confirms it to $10^{-8}$ along RK4 orbits.
 
 $F'$ changes sign from negative to positive at $x^\ast$, and $\ln(n(1-n))$ is largest at $n = 1/2$, so $H$ has a strict maximum at the rest point. Its level curves are closed, and **every interior orbit is a closed cycle** (Figure 9a). The orbits run counterclockwise: cooperators enrich the environment, defectors invade the rich state, the environment collapses, and cooperators recover in the poor state.
 
-**Step 4: asymmetric payoffs break the cycles.** Weitz et al. then allow any poor matrix with cooperation dominant ($R_0 > T_0$, $S_0 > P_0$) and any rich matrix with defection dominant ($T_1 > R_1$, $P_1 > S_1$). The neutral cycles disappear. They prove that if
+**Step 4: asymmetric payoffs break the cycles.** Weitz et al. then allow any poor matrix with cooperation dominant ($R_0 \gt T_0$, $S_0 \gt P_0$) and any rich matrix with defection dominant ($T_1 \gt R_1$, $P_1 \gt S_1$). The neutral cycles disappear. They prove that if
 
 ```math
 \frac{P_1 - S_1}{T_1 - R_1} > \frac{S_0 - P_0}{R_0 - T_0}
@@ -147,7 +147,7 @@ Near a heteroclinic cycle the state comes extremely close to the edges. Close to
 
 ![Feedback-evolving games](../figures/fig09_feedback_games.png)
 
-*Figure 9. (a) The symmetric feedback game ($R = 3$, $S = 0$, $T = 5$, $P = 1$, $\theta = 2$, $\varepsilon = 0.1$): closed orbits around the star at $(1/3, 1/2)$, which are level curves of $H$. (b) Asymmetric payoffs that satisfy Eq. 19: the orbit approaches the heteroclinic cycle and lingers longer at each corner. (c) The decaying-resource game of Section 6.7: a limit cycle for $\varepsilon = 0.1$ and a stable focus for $\varepsilon = 0.4$. (d) The late range of $x(t)$ against $\varepsilon$: the oscillation shrinks continuously to zero at $\varepsilon_{crit} = 1/4$.*
+**Figure 9.** (a) The symmetric feedback game ($R = 3$, $S = 0$, $T = 5$, $P = 1$, $\theta = 2$, $\varepsilon = 0.1$): closed orbits around the star at $(1/3, 1/2)$, which are level curves of $H$. (b) Asymmetric payoffs that satisfy Eq. 19: the orbit approaches the heteroclinic cycle and lingers longer at each corner. (c) The decaying-resource game of Section 6.7: a limit cycle for $\varepsilon = 0.1$ and a stable focus for $\varepsilon = 0.4$. (d) The late range of $x(t)$ against $\varepsilon$: the oscillation shrinks continuously to zero at $\varepsilon_{crit} = 1/4$.
 
 ## Key takeaways
 

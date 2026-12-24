@@ -20,8 +20,8 @@ Evolutionary game theory (EGT) asks how the frequencies of strategies change whe
 | $f_i(x) = (Ax)_i$ | expected payoff (fitness) of strategy $i$ in state $x$ |
 | $\bar f(x) = x^\top A x$ | mean payoff of the population |
 | $R, S, T, P$ | Reward, Sucker, Temptation and Punishment payoffs of a $2\times 2$ game |
-| $D_g = T - R,\; D_r = P - S$ | gamble-intending ("greed") and risk-averting ("fear") dilemmas |
-| $D_g' ,\, D_r'$ | the same, divided by $R - P$ (universal scaling) |
+| $D_g = T - R,\ D_r = P - S$ | gamble-intending ("greed") and risk-averting ("fear") dilemmas |
+| $D_g' ,\ D_r'$ | the same, divided by $R - P$ (universal scaling) |
 | $\dot x$ | time derivative $dx/dt$ |
 | $x^\ast$ | rest point (equilibrium, fixed point) |
 | $J$ | Jacobian matrix of a vector field at a rest point |

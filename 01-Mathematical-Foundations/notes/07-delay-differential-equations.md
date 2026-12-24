@@ -14,7 +14,7 @@ Mittal et al. (2020, paper 50) describe the first two types and summarise an ear
 
 ## 7.2 What a delay equation is
 
-A delay differential equation (DDE) with constant delay $\tau > 0$ has the form
+A delay differential equation (DDE) with constant delay $\tau \gt 0$ has the form
 
 ```math
 \dot x(t) = F\bigl(x(t),\, x(t - \tau)\bigr).
@@ -24,7 +24,7 @@ To start it, a single number $x(0)$ is not enough: the whole **history** $x(s) =
 
 **Method of steps (worked example).** Solve $\dot x(t) = -x(t-1)$ with $\phi \equiv 1$.
 
-1. On $[0,1]$, $t - 1 \in [-1, 0]$, so $x(t-1) = 1$ and $\dot x = -1$: $\;x(t) = 1 - t$.
+1. On $[0,1]$, $t - 1 \in [-1, 0]$, so $x(t-1) = 1$ and $\dot x = -1$: $x(t) = 1 - t$.
 2. On $[1,2]$, $x(t-1) = 1 - (t-1) = 2 - t$, so $\dot x = -(2 - t)$ and
 
 ```math
@@ -53,13 +53,13 @@ Without delay, $x$ decays like $e^{-kt}$. With delay, the correction arrives lat
 
 This transcendental equation has infinitely many roots, one for each dimension of the infinite-dimensional state. The zero solution is stable when all of them have negative real part.
 
-**Step 2: find where a root sits on the imaginary axis.** Put $\lambda = i\omega$ with $\omega > 0$ and use $e^{-i\omega\tau} = \cos\omega\tau - i\sin\omega\tau$:
+**Step 2: find where a root sits on the imaginary axis.** Put $\lambda = i\omega$ with $\omega \gt 0$ and use $e^{-i\omega\tau} = \cos\omega\tau - i\sin\omega\tau$:
 
 ```math
 i\omega + k\cos\omega\tau - i k \sin\omega\tau = 0 .
 ```
 
-Real part: $k\cos\omega\tau = 0$, so $\cos\omega\tau = 0$. Imaginary part: $\omega = k\sin\omega\tau$. With $\cos = 0$ we have $\sin = \pm1$, and $\omega > 0$ forces $\sin\omega\tau = 1$. Hence
+Real part: $k\cos\omega\tau = 0$, so $\cos\omega\tau = 0$. Imaginary part: $\omega = k\sin\omega\tau$. With $\cos = 0$ we have $\sin = \pm1$, and $\omega \gt 0$ forces $\sin\omega\tau = 1$. Hence
 
 ```math
 \omega = k, \qquad \omega\tau = \frac{\pi}{2} \quad\Longrightarrow\quad \boxed{\,k\tau = \frac{\pi}{2}\,}.
@@ -70,7 +70,7 @@ Real part: $k\cos\omega\tau = 0$, so $\cos\omega\tau = 0$. Imaginary part: $\ome
 ```math
 \frac{d\lambda}{d\tau} = -\frac{\lambda^2}{1 + \lambda\tau}
 \quad\Longrightarrow\quad
-\operatorname{Re}\frac{d\lambda}{d\tau}\Big|_{\lambda = i\omega} = \operatorname{Re}\frac{\omega^2}{1 + i\omega\tau} = \frac{\omega^2}{1 + \omega^2\tau^2} > 0 .
+\mathrm{Re}\,\frac{d\lambda}{d\tau}\Big|_{\lambda = i\omega} = \mathrm{Re}\,\frac{\omega^2}{1 + i\omega\tau} = \frac{\omega^2}{1 + \omega^2\tau^2} > 0 .
 ```
 
 The pair moves from the left half-plane into the right one, which is the transversality condition of a Hopf bifurcation (Chapter 06).
@@ -82,7 +82,7 @@ The pair moves from the left half-plane into the right one, which is the transve
 | $\le 1/e$ | monotone decay (a real negative root exists) |
 | $(1/e,\ \pi/2)$ | damped oscillation |
 | $= \pi/2$ | neutral oscillation with frequency $\omega = k$, period $2\pi/k = 4\tau$ |
-| $> \pi/2$ | growing oscillation (unstable) |
+| $\gt \pi/2$ | growing oscillation (unstable) |
 
 The period at onset is **four delays**. This is a useful rule of thumb when reading simulations.
 
@@ -94,7 +94,7 @@ For Hutchinson's equation $\dot x = r x(t)\bigl(1 - x(t-\tau)/K\bigr)$, put $x =
 \dot u = r(1 + u)\bigl(-u(t - \tau)\bigr) \approx -r\, u(t - \tau).
 ```
 
-This is Section 7.3 with $k = r$. The carrying capacity is stable for $r\tau < \pi/2$, and the population oscillates for $r\tau > \pi/2$.
+This is Section 7.3 with $k = r$. The carrying capacity is stable for $r\tau \lt \pi/2$, and the population oscillates for $r\tau \gt \pi/2$.
 
 ## 7.5 A delayed Snowdrift game: the critical delay in closed form
 
@@ -116,7 +116,7 @@ Suppose individuals evaluate payoffs from the population state a time $\tau$ ago
 k = \frac{-D_g D_r}{D_g - D_r}.
 ```
 
-In the Chicken (Snowdrift) class, $D_g > 0 > D_r$, so $k > 0$: the rest point is stable without delay.
+In the Chicken (Snowdrift) class, $D_g \gt 0 \gt D_r$, so $k \gt 0$: the rest point is stable without delay.
 
 **Step 3: apply $k\tau = \pi/2$.**
 
@@ -134,12 +134,12 @@ Stable coexistence of cooperators and defectors survives every delay below $\tau
 
 ![Hopf bifurcation in the delayed Snowdrift game](../figures/fig05_delay_hopf.png)
 
-*Figure 5. (a) Below the critical delay ($\tau = 0.8\,\tau_c$) the perturbation dies out. Above it ($\tau = 1.2\,\tau_c$) it grows into a sustained oscillation. (b) Late-time oscillation amplitude against $\tau/\tau_c$: zero up to the predicted Hopf point, then a continuous increase, as in a supercritical Hopf bifurcation.*
+**Figure 5.** (a) Below the critical delay ($\tau = 0.8\thinspace \tau_c$) the perturbation dies out. Above it ($\tau = 1.2\thinspace \tau_c$) it grows into a sustained oscillation. (b) Late-time oscillation amplitude against $\tau/\tau_c$: zero up to the predicted Hopf point, then a continuous increase, as in a supercritical Hopf bifurcation.
 
 **Two remarks.**
 
-- The pure states $x = 0$ and $x = 1$ are not affected by this kind of delay to first order. Near $x = 0$, $\dot x \approx x(t)\,h(0)$, and the delayed variable enters only at second order. Delay changes the stability of mixed states, not of pure ones.
-- In the Stag Hunt class $k < 0$, and the interior point is unstable for every delay. Delay does not rescue an unstable mixture.
+- The pure states $x = 0$ and $x = 1$ are not affected by this kind of delay to first order. Near $x = 0$, $\dot x \approx x(t)\thinspace h(0)$, and the delayed variable enters only at second order. Delay changes the stability of mixed states, not of pure ones.
+- In the Stag Hunt class $k \lt 0$, and the interior point is unstable for every delay. Delay does not rescue an unstable mixture.
 
 ## 7.6 Delay and mutation together (paper 50)
 
@@ -156,7 +156,7 @@ where $Q_{ji}$ is the probability that an offspring of type $j$ is of type $i$ (
 - stable cycles appear at relatively low additive mutation. Multiplicative mutation must be weak (replication accuracy close to 1) under social delay, but strong under biological delay;
 - the Stag Hunt, Prisoner's Dilemma and Harmony games need nonzero mutation to cycle. The Snowdrift game is not in this list, which agrees with Section 7.5, where it cycles with delay alone. It is also the only class in which biological delay never produces a stable cycle.
 
-The method is the one used above: linearise at the interior rest point, write the characteristic equation $\lambda + a + b\,e^{-\lambda\tau} = 0$ (now with an undelayed term $a$ from mutation), and find where it has roots $\pm i\omega$.
+The method is the one used above: linearise at the interior rest point, write the characteristic equation $\lambda + a + b\thinspace e^{-\lambda\tau} = 0$ (now with an undelayed term $a$ from mutation), and find where it has roots $\pm i\omega$.
 
 ## 7.7 Delays in discrete time
 
@@ -177,7 +177,7 @@ Levin & May (1976) showed that the zero solution is stable exactly when
 | largest stable $k$ | 2 | 1 | 0.618 | 0.445 | 0.347 | 0.285 |
 | $\pi/(2d+1)$ | – | 1.047 | 0.628 | 0.449 | 0.349 | 0.286 |
 
-For large $d$ the bound behaves like $\pi/(2d+1) \approx \pi/(2d)$, which is the continuous-time rule $k\tau < \pi/2$ with $\tau = d$. So **an agent that learns from information $d$ rounds old must reduce its step size roughly in proportion to $1/d$** to remain stable. The test `test_levin_may_bound` checks the bound against the roots of $z^{d+1} - z^d + k = 0$ for several $d$.
+For large $d$ the bound behaves like $\pi/(2d+1) \approx \pi/(2d)$, which is the continuous-time rule $k\tau \lt \pi/2$ with $\tau = d$. So **an agent that learns from information $d$ rounds old must reduce its step size roughly in proportion to $1/d$** to remain stable. The test `test_levin_may_bound` checks the bound against the roots of $z^{d+1} - z^d + k = 0$ for several $d$.
 
 ## 7.8 Delayed Rock–Paper–Scissors (paper 49)
 
@@ -186,7 +186,7 @@ Wesson & Rand (2015) study the three-strategy replicator equation of Chapter 04 
 ## Key takeaways
 
 - A DDE needs a history function; its state is infinite-dimensional, so it can oscillate even in one variable.
-- $\dot x = -kx(t-\tau)$ is stable iff $k\tau < \pi/2$, with onset period $4\tau$.
+- $\dot x = -kx(t-\tau)$ is stable iff $k\tau \lt \pi/2$, with onset period $4\tau$.
 - In a delayed Snowdrift game the mixed equilibrium loses stability at $\tau_c = \frac{\pi}{2}\bigl(1/D_g + 1/\lvert D_r\rvert\bigr)$ through a Hopf bifurcation.
 - In discrete time, the stable step size shrinks like $1/d$ with the delay $d$.
 

@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egt-from-scratch"
+version = "1.0.0"
+description = "Evolutionary game theory from scratch: notes, tested Python code and reproducible figures"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Prachya Biswas" }]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "networkx>=3.1",
+    "numba>=0.59",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "jupyterlab>=4.0", "pandas>=2.0"]
+
+# One importable package per module, plus the shared plotting helpers.
+[tool.setuptools]
+packages = [
+    "egtplot", "foundations", "classical", "ess", "replicator", "updating", "finite",
+    "reciprocity", "spatial", "groups", "learners", "projects",
+]
+
+[tool.setuptools.package-dir]
+egtplot = "common/egtplot"
+foundations = "01-Mathematical-Foundations/src/foundations"
+classical = "02-Classical-Game-Theory/src/classical"
+ess = "03-Evolutionarily-Stable-Strategies/src/ess"
+replicator = "04-Replicator-Dynamics/src/replicator"
+updating = "05-Strategy-Update-Rules/src/updating"
+finite = "06-Finite-Populations/src/finite"
+reciprocity = "07-Social-Dilemmas-and-Reciprocity/src/reciprocity"
+spatial = "08-Evolutionary-Graph-Theory-and-Spatial-Games/src/spatial"
+groups = "09-Optional-and-Multi-Player-Games/src/groups"
+learners = "10-Learning-Dynamics-and-AI-Agents/src/learners"
+projects = "11-Research-Projects/src/projects"
+
+# Lets `python -m pytest` run from the repository root or from inside any module, without installing.
+[tool.pytest.ini_options]
+pythonpath = [
+    "common",
+    "01-Mathematical-Foundations/src",
+    "02-Classical-Game-Theory/src",
+    "03-Evolutionarily-Stable-Strategies/src",
+    "04-Replicator-Dynamics/src",
+    "05-Strategy-Update-Rules/src",
+    "06-Finite-Populations/src",
+    "07-Social-Dilemmas-and-Reciprocity/src",
+    "08-Evolutionary-Graph-Theory-and-Spatial-Games/src",
+    "09-Optional-and-Multi-Player-Games/src",
+    "10-Learning-Dynamics-and-AI-Agents/src",
+    "11-Research-Projects/src",
+]
+testpaths = [
+    "01-Mathematical-Foundations/tests",
+    "02-Classical-Game-Theory/tests",
+    "03-Evolutionarily-Stable-Strategies/tests",
+    "04-Replicator-Dynamics/tests",
+    "05-Strategy-Update-Rules/tests",
+    "06-Finite-Populations/tests",
+    "07-Social-Dilemmas-and-Reciprocity/tests",
+    "08-Evolutionary-Graph-Theory-and-Spatial-Games/tests",
+    "09-Optional-and-Multi-Player-Games/tests",
+    "10-Learning-Dynamics-and-AI-Agents/tests",
+    "11-Research-Projects/tests",
+]

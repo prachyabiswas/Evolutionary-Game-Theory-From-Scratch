@@ -26,8 +26,8 @@ has negative real part. The Routh–Hurwitz criterion checks this from the coeff
 
 | Dimension | Necessary and sufficient conditions |
 |---|---|
-| $n = 2$ | $a_1 > 0,\ a_2 > 0$, i.e. $\operatorname{tr} J < 0$ and $\det J > 0$ |
-| $n = 3$ | $a_1 > 0,\ a_3 > 0,\ a_1 a_2 > a_3$ |
+| $n = 2$ | $a_1 \gt 0,\ a_2 \gt 0$, i.e. $\mathrm{tr}\thinspace J \lt 0$ and $\det J \gt 0$ |
+| $n = 3$ | $a_1 \gt 0,\ a_3 \gt 0,\ a_1 a_2 \gt a_3$ |
 | general $n$ | all leading principal minors of the Hurwitz matrix are positive |
 
 The Hurwitz matrix has $a_{2j-i}$ in row $i$, column $j$ (with $a_0 = 1$ and $a_k = 0$ outside $0 \le k \le n$). For $n = 3$:
@@ -39,13 +39,13 @@ H = \begin{pmatrix} a_1 & a_3 & 0 \\ 1 & a_2 & 0 \\ 0 & a_1 & a_3 \end{pmatrix},
 
 A useful necessary condition: if any $a_k \le 0$, the rest point is not asymptotically stable.
 
-**Worked example.** $(\lambda + 1)^3 = \lambda^3 + 3\lambda^2 + 3\lambda + 1$: $a_1 = 3 > 0$, $a_3 = 1 > 0$, $a_1 a_2 = 9 > 1$, so it is stable, as it should be. For $\lambda^3 + \lambda^2 + \lambda + 2$, $a_1 a_2 = 1 < 2$: two roots have positive real part, even though every coefficient is positive.
+**Worked example.** $(\lambda + 1)^3 = \lambda^3 + 3\lambda^2 + 3\lambda + 1$: $a_1 = 3 \gt 0$, $a_3 = 1 \gt 0$, $a_1 a_2 = 9 \gt 1$, so it is stable, as it should be. For $\lambda^3 + \lambda^2 + \lambda + 2$, $a_1 a_2 = 1 \lt 2$: two roots have positive real part, even though every coefficient is positive.
 
 The test `test_routh_hurwitz_against_roots` checks the criterion against computed eigenvalues for 300 random matrices of size 2 to 4.
 
 ## 4.3 Worked example: Rock–Paper–Scissors
 
-Rock beats Scissors, Scissors beats Paper, Paper beats Rock. A win pays $a > 0$ and a loss costs $b > 0$:
+Rock beats Scissors, Scissors beats Paper, Paper beats Rock. A win pays $a \gt 0$ and a loss costs $b \gt 0$:
 
 ```math
 A = \begin{pmatrix} 0 & -b & a \\ a & 0 & -b \\ -b & a & 0 \end{pmatrix}
@@ -69,14 +69,14 @@ J = \begin{pmatrix} 1 - 2x_1 - 2x_2 & -2x_1 \\ 2x_2 & 2x_1 + 2x_2 - 1 \end{pmatr
 **Step 3: evaluate at $(1/3, 1/3)$.**
 
 ```math
-J^\ast = \begin{pmatrix} -1/3 & -2/3 \\ 2/3 & 1/3 \end{pmatrix}, \qquad \operatorname{tr} J^\ast = 0, \quad \det J^\ast = -\tfrac19 + \tfrac49 = \tfrac13 .
+J^\ast = \begin{pmatrix} -1/3 & -2/3 \\ 2/3 & 1/3 \end{pmatrix}, \qquad \mathrm{tr}\,J^\ast = 0, \quad \det J^\ast = -\tfrac19 + \tfrac49 = \tfrac13 .
 ```
 
-**Step 4: interpret.** The eigenvalues are $\pm i/\sqrt 3$, a linear center. This is the non-hyperbolic case where Hartman–Grobman says nothing. Whether the nonlinear system really cycles, spirals in, or spirals out must be settled by another argument. Chapter 05 supplies it: the product $x_1x_2x_3$ is conserved when $a = b$, it grows when $a > b$, and it shrinks when $a < b$ (Figure 4).
+**Step 4: interpret.** The eigenvalues are $\pm i/\sqrt 3$, a linear center. This is the non-hyperbolic case where Hartman–Grobman says nothing. Whether the nonlinear system really cycles, spirals in, or spirals out must be settled by another argument. Chapter 05 supplies it: the product $x_1x_2x_3$ is conserved when $a = b$, it grows when $a \gt b$, and it shrinks when $a \lt b$ (Figure 4).
 
 ![Rock-Paper-Scissors on the simplex](../figures/fig04_rps_simplex.png)
 
-*Figure 4. Replicator dynamics of Rock–Paper–Scissors. Left: wins outweigh losses and the population spirals into the mixed equilibrium. Middle: closed orbits. Right: the orbit approaches the boundary (a heteroclinic cycle).*
+**Figure 4.** Replicator dynamics of Rock–Paper–Scissors. Left: wins outweigh losses and the population spirals into the mixed equilibrium. Middle: closed orbits. Right: the orbit approaches the boundary (a heteroclinic cycle).
 
 ## 4.4 How delays enter this picture
 
@@ -85,7 +85,7 @@ Wesson & Rand (2015, paper 49) take exactly this Rock–Paper–Scissors replica
 ## Key takeaways
 
 - Linearise with the Jacobian; hyperbolic rest points inherit the linear picture (Hartman–Grobman).
-- Routh–Hurwitz decides stability from polynomial coefficients; in 2-D it reduces to $\operatorname{tr}J<0<\det J$.
+- Routh–Hurwitz decides stability from polynomial coefficients; in 2-D it reduces to $\mathrm{tr}\thinspace J \lt 0 \lt \det J$.
 - Rock–Paper–Scissors has a linear center at $(1/3,1/3,1/3)$, so its fate depends on nonlinear terms.
 
 **Code.** `foundations.stability.numerical_jacobian`, `routh_hurwitz`, `hurwitz_matrix`, `is_hyperbolic`. **Tests.** `test_rps_jacobian_at_centre`, `test_routh_hurwitz_against_roots`, `test_routh_hurwitz_cubic_condition`.

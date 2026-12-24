@@ -12,9 +12,9 @@ A player holds a score $y_i$ for each action, for example an estimated value. Ch
 
 **Solution, step by step.**
 
-1. Lagrangian with multiplier $\nu$ for $\sum_i x_i = 1$: $\;L = \sum_i y_ix_i - \frac1\beta\sum_i x_i\ln x_i - \nu\bigl(\sum_i x_i - 1\bigr)$.
+1. Lagrangian with multiplier $\nu$ for $\sum_i x_i = 1$: $L = \sum_i y_ix_i - \frac1\beta\sum_i x_i\ln x_i - \nu\bigl(\sum_i x_i - 1\bigr)$.
 2. Set $\partial L/\partial x_i = y_i - \frac1\beta(\ln x_i + 1) - \nu = 0$, so $\ln x_i = \beta y_i - 1 - \beta\nu$.
-3. Hence $x_i = C\,e^{\beta y_i}$, and normalising gives
+3. Hence $x_i = C\thinspace e^{\beta y_i}$, and normalising gives
 
 ```math
 \boxed{\;x_i = \mathrm{softmax}_\beta(y)_i = \frac{e^{\beta y_i}}{\sum_j e^{\beta y_j}}\;}
@@ -50,7 +50,7 @@ Cross learning updates a policy $\pi$ directly. After choosing action $j$ and re
 \pi(j) \leftarrow \pi(j) + \alpha r\bigl(1 - \pi(j)\bigr), \qquad \pi(i) \leftarrow \pi(i) - \alpha r\,\pi(i)\quad (i \ne j).
 ```
 
-**Expected change, step by step.** Action $i$ is chosen with probability $\pi(i)$, and then $\pi(i)$ gains $\alpha E_i[r](1 - \pi(i))$. Any other action $j$ is chosen with probability $\pi(j)$, and then $\pi(i)$ loses $\alpha E_j[r]\,\pi(i)$. Adding up,
+**Expected change, step by step.** Action $i$ is chosen with probability $\pi(i)$, and then $\pi(i)$ gains $\alpha E_i[r](1 - \pi(i))$. Any other action $j$ is chosen with probability $\pi(j)$, and then $\pi(i)$ loses $\alpha E_j[r]\thinspace \pi(i)$. Adding up,
 
 ```math
 E[\Delta\pi(i)] = \alpha\,\pi(i)\Bigl(E_i[r] - \sum_j\pi(j)E_j[r]\Bigr).
@@ -80,7 +80,7 @@ The rest points are **logit (softmax) equilibria**: each player smoothly best-re
 
 ## 10.5 Why regularised learning cycles in zero-sum games (paper 44)
 
-Write follow-the-regularised-leader in score coordinates: $\dot y_1 = A\,Q_2(y_2)$ and $\dot y_2 = B^\top Q_1(y_1)$. Player 1's velocity depends only on player 2's scores, and vice versa. Every diagonal entry of the Jacobian is therefore zero, so the divergence of the vector field is zero. By Liouville's formula the flow preserves volume. Mertikopoulos, Papadimitriou & Piliouras (2018) combine this with the conserved Fenchel coupling (Chapter 05), which keeps orbits bounded. Poincaré's recurrence theorem then says that almost every trajectory returns arbitrarily close to its starting point infinitely often. Learning neither converges nor escapes; it cycles. The result holds for any regularisers, for positive-affine transformations of payoffs, and for networks of zero-sum games.
+Write follow-the-regularised-leader in score coordinates: $\dot y_1 = A\thinspace Q_2(y_2)$ and $\dot y_2 = B^\top Q_1(y_1)$. Player 1's velocity depends only on player 2's scores, and vice versa. Every diagonal entry of the Jacobian is therefore zero, so the divergence of the vector field is zero. By Liouville's formula the flow preserves volume. Mertikopoulos, Papadimitriou & Piliouras (2018) combine this with the conserved Fenchel coupling (Chapter 05), which keeps orbits bounded. Poincaré's recurrence theorem then says that almost every trajectory returns arbitrarily close to its starting point infinitely often. Learning neither converges nor escapes; it cycles. The result holds for any regularisers, for positive-affine transformations of payoffs, and for networks of zero-sum games.
 
 ## 10.6 Deterministic limit of temporal-difference learning (paper 47)
 
@@ -122,9 +122,9 @@ Hughes et al. (2018) give each agent the Fehr & Schmidt (1999) utility
 U_i = r_i - \frac{\alpha_i}{N-1}\sum_{j\ne i}\max(r_j - r_i, 0) - \frac{\beta_i}{N-1}\sum_{j\ne i}\max(r_i - r_j, 0),
 ```
 
-where $\alpha$ is aversion to disadvantage ("envy") and $\beta$ is aversion to advantage ("guilt"). In Markov games, rewards arrive at different times, so they compare temporally smoothed rewards $e_j^t = \gamma\lambda\,e_j^{t-1} + r_j^t$. This is an exponentially weighted sum with memory of about $1/(1 - \gamma\lambda)$ steps.
+where $\alpha$ is aversion to disadvantage ("envy") and $\beta$ is aversion to advantage ("guilt"). In Markov games, rewards arrive at different times, so they compare temporally smoothed rewards $e_j^t = \gamma\lambda\thinspace e_j^{t-1} + r_j^t$. This is an exponentially weighted sum with memory of about $1/(1 - \gamma\lambda)$ steps.
 
-**Worked example: what inequity aversion does to a $2\times2$ game.** With two players, only the off-diagonal outcomes are unequal. If $T > S$:
+**Worked example: what inequity aversion does to a $2\times2$ game.** With two players, only the off-diagonal outcomes are unequal. If $T \gt S$:
 
 ```math
 R' = R,\quad P' = P,\quad S' = S - \alpha\,(T - S),\quad T' = T - \beta\,(T - S).
@@ -138,7 +138,7 @@ So guilt lowers the temptation and envy lowers the sucker's payoff. In dilemma-s
 
 For the Prisoner's Dilemma $R = 3$, $S = 0$, $T = 5$, $P = 1$:
 
-- **Guilt removes greed.** $\tilde D_g' < 0$ as soon as $\beta > (T - R)/(T - S) = 0.4$. With $\beta = 0.6$ the game becomes a Stag Hunt ($D_g' = -0.5$, $D_r' = 0.5$), and mutual cooperation becomes a stable outcome.
+- **Guilt removes greed.** $\tilde D_g' \lt 0$ as soon as $\beta \gt (T - R)/(T - S) = 0.4$. With $\beta = 0.6$ the game becomes a Stag Hunt ($D_g' = -0.5$, $D_r' = 0.5$), and mutual cooperation becomes a stable outcome.
 - **Envy adds fear.** With $\alpha = 0.5$, $D_r'$ rises from $0.5$ to $1.75$ and the game stays a Prisoner's Dilemma. In a matrix game envy only makes things worse. Hughes et al. describe its role in Markov games as indirect: envious cooperators are motivated to punish defectors, an option that a $2\times2$ matrix does not contain.
 
 `inequity_averse_game` implements this transformation, and `test_inequity_aversion_can_remove_greed` checks the guilt case.

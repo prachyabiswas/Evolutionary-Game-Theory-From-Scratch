@@ -16,8 +16,8 @@ The RK4 stages are
 
 ```math
 \begin{aligned}
-\mathbf k_1 &= F(t_k, \mathbf x_k), & \mathbf k_2 &= F\bigl(t_k + \tfrac h2, \mathbf x_k + \tfrac h2\mathbf k_1\bigr),\\
-\mathbf k_3 &= F\bigl(t_k + \tfrac h2, \mathbf x_k + \tfrac h2\mathbf k_2\bigr), & \mathbf k_4 &= F(t_k + h, \mathbf x_k + h\mathbf k_3),
+\mathbf k_1 &= F(t_k, \mathbf x_k), & \mathbf k_2 &= F\bigl(t_k + \tfrac h2, \mathbf x_k + \tfrac h2\mathbf k_1\bigr),
+\\ \mathbf k_3 &= F\bigl(t_k + \tfrac h2, \mathbf x_k + \tfrac h2\mathbf k_2\bigr), & \mathbf k_4 &= F(t_k + h, \mathbf x_k + h\mathbf k_3),
 \end{aligned}
 \qquad \mathbf x_{k+1} = \mathbf x_k + \frac h6(\mathbf k_1 + 2\mathbf k_2 + 2\mathbf k_3 + \mathbf k_4).
 ```
@@ -28,7 +28,7 @@ For research code, use an adaptive solver such as `scipy.integrate.solve_ivp` (R
 
 ![Numerical methods](../figures/fig08_numerical_methods.png)
 
-*Figure 8. (a) Error at $t = 5$ for the logistic equation: slopes 1, 2 and 4 on log–log axes confirm the orders of Euler, Heun and RK4. (b) For Rock–Paper–Scissors with $a = b$ the product $x_1x_2x_3$ is conserved (Chapter 05). RK4 keeps it constant; Euler with the same step loses half of it by $t = 100$, which on the simplex is a spurious drift toward the boundary.*
+**Figure 8.** (a) Error at $t = 5$ for the logistic equation: slopes 1, 2 and 4 on log–log axes confirm the orders of Euler, Heun and RK4. (b) For Rock–Paper–Scissors with $a = b$ the product $x_1x_2x_3$ is conserved (Chapter 05). RK4 keeps it constant; Euler with the same step loses half of it by $t = 100$, which on the simplex is a spurious drift toward the boundary.
 
 ## 11.2 Check simulations against invariants
 
@@ -67,7 +67,7 @@ Things to watch:
 
 Orbits that approach a heteroclinic cycle (Sections 5.5 and 5.7) come closer and closer to the boundary of the state space. In double precision, $1 - x$ cannot be smaller than about $10^{-16}$, so the computed orbit is eventually rounded onto an edge and stops moving. That is an artefact of the number format, not of the model.
 
-The cure is to integrate in **logit coordinates**, $u = \ln\frac{x}{1-x}$. For any equation of the form $\dot x = x(1-x)\,h$,
+The cure is to integrate in **logit coordinates**, $u = \ln\frac{x}{1-x}$. For any equation of the form $\dot x = x(1-x)\thinspace h$,
 
 ```math
 \dot u = \frac{\dot x}{x(1-x)} = h ,
