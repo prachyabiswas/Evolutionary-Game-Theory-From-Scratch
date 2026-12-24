@@ -27,7 +27,7 @@ Every module pairs the mathematics, derived step by step, with Python simulation
 | 04 | [Replicator Dynamics](04-Replicator-Dynamics) | Four derivations, folk theorem, all 2x2 games in closed form, Rock-Paper-Scissors, two populations, critical delay for any number of strategies | Complete |
 | 05 | [Strategy Update Rules](05-Strategy-Update-Rules) | Revision protocols, imitation, Fermi rule, aspiration, best response, logit, Smith and BNN dynamics, choosing a rule | Complete |
 | 06 | [Finite Populations](06-Finite-Populations) | Moran process, fixation probabilities and times, one-third law, mutation-selection balance, small-mutation limit, diffusion limit | Complete |
-| 07 | Social Dilemmas and Reciprocity | Five rules for cooperation, equivalent payoff matrices, dilemma strength, social efficiency deficit | Planned |
+| 07 | [Social Dilemmas and Reciprocity](07-Social-Dilemmas-and-Reciprocity) | Five rules, equivalent payoff matrices, universal scaling, social efficiency deficit, memory-one strategies, stochastic games, reputation | Complete |
 | 08 | Evolutionary Graph Theory and Spatial Games | Games on lattices and networks, network reciprocity, multi-agent simulation | Planned |
 | 09 | Optional and Multi-Player Games | Loner strategy, public goods game, Snowdrift and other multi-player dilemmas, nonlinear payoffs | Planned |
 | 10 | Learning Dynamics and AI Agents | Selection-mutation, Hedge and EXP3 as discrete replicator dynamics, reinforcement learning agents | Planned |
