@@ -39,6 +39,7 @@ The same words are used for different models in different papers. Fill in the fo
 | Sum or average of payoffs at the same noise $K$ | With $k$ neighbours the average at $K$ equals the sum at $kK$. On our lattice with temptation $1.03$ the share of cooperators is $0.23$ for sums and $0.45$ for averages, both at $K=0.1$. |
 | Who is chosen first, the one who dies or the one who gives birth | On a regular graph cooperation can be favoured in the first case and never in the second (Module 08, Chapter 02). |
 | Payoff per group or per player in an empirical table | The mixed state of a Snowdrift game moves from $0.5$ to $0.23$ (Module 10, Section 7.2). |
+| Whether expected payoffs include a meeting with oneself | For 20 players of the game in Chapter 04 the mean lifetime of coexistence is 277 sweeps with such meetings and 245 without. |
 | What a player without a partner receives | It decides whether the freedom not to play helps cooperation (Module 09, Section 4.4). |
 | Whether "random strategy" includes the present one | With $n$ strategies the rate of real changes is $\mu(n-1)/n$, not $\mu$. |
 

@@ -136,7 +136,7 @@ With $\alpha_{\min} = \frac{1}{2}\alpha_{\max}$ every turn brings the players fo
 | Cross learning | replicator | vanish, but a noisy learner can lock in to them | cycles in the mean, then lock-in |
 | Q-learning, softmax | replicator + entropy | stay at $e^{-\text{gap}/\tau}$ | spirals into the logit equilibrium |
 | EXP3 | replicator, slowed by $n$, + uniform exploration | stay at $\gamma/n$ | averages converge |
-| lenient Q-learning | as Q-learning with best-of-$\kappa$ payoffs | as Q-learning | no advantage expected |
+| lenient Q-learning | as Q-learning, with the best of $\kappa$ payoffs | as Q-learning | no advantage expected |
 | gradient ascent | projected gradient | vanish in finite time | cycles |
 | WoLF, WPL | gradient with variable rate | vanish | converge |
 

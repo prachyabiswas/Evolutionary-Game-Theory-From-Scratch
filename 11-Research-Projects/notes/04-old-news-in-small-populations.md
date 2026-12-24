@@ -95,7 +95,7 @@ $$
 
 ![Delay in finite populations](../figures/fig04_delay.png)
 
-**Figure 4.** Snowdrift game with delayed information ($\beta=1$, critical delay $\tau_c=2\pi$). (a) Three runs with 400 players. (b) Variance of the share of cooperators multiplied by $N$: theory (lines) and simulation (symbols), without and with exploration. The dashed line marks $\tau_c$ for $\mu=0$. (c) Standard deviation of the share below and above the critical delay. Thin lines: the formula of this section for the two population sizes. Black: the cycle of an infinite population from Section 4.4. (d) Mean time until one strategy is lost, started from equal shares; without delay the values are exact, otherwise means of 200 runs.
+**Figure 4.** Snowdrift game with delayed information ($\beta=1$, critical delay $\tau_c=2\pi$). (a) Three runs with 400 players. (b) Variance of the share of cooperators multiplied by $N$: theory (lines) and simulation (symbols), without and with exploration. The dashed line marks $\tau_c$ for $\mu=0$. (c) Standard deviation of the share below and above the critical delay. Thin lines: the formula of this section for the two population sizes. Black: the cycle of an infinite population from Section 4.4. (d) Mean time until one strategy is lost, started from equal shares; without delay the values are exact, otherwise means of 400 to 4000 runs.
 
 **Test.** The table shows $N$ times the variance.
 
@@ -151,13 +151,15 @@ Without exploration every fluctuation or cycle is a chance to lose a strategy. M
 
 | $N$ | $\tau=0$ | $0.25\tau_c$ | $0.5\tau_c$ | $0.75\tau_c$ | $\tau_c$ | $1.5\tau_c$ |
 |---|---|---|---|---|---|---|
-| 20 | 245 | 126 | 63 | 35 | 28 | 25 |
-| 40 | 22,146 | 4,418 | 1,001 | 210 | 102 | 48 |
-| 80 | $3.2\cdot10^{8}$ | – | 196,521 | 8,980 | 774 | 93 |
-| 160 | $5.2\cdot10^{15}$ | – | – | – | 55,117 | 199 |
-| growth rate of $\ln T$ per player | 0.235 | 0.181 | 0.133 | 0.093 | 0.054 | 0.014 |
+| 20 | 277 | 118 | 61 | 38 | 29 | 25 |
+| 40 | 26,066 | 4,312 | 869 | 234 | 97 | 48 |
+| 80 | $3.8\cdot10^{8}$ | – | 259,000 | 9,320 | 758 | 91 |
+| 160 | $1.3\cdot10^{17}$ | – | – | – | 57,800 | 199 |
+| growth rate of $\ln T$ per player | 0.242 | 0.187 | 0.139 | 0.094 | 0.054 | 0.014 |
 
-(Dashes: too long to simulate. Growth rates: straight-line fits for $N\ge20$.)
+(Dashes: too long to simulate. Statistical errors: 1 to 2% below 3000 sweeps, about 5% above. Growth rates: straight-line fits for $N\ge20$.)
+
+*Two traps on the way.* The case without delay has an exact solution and is therefore the natural test for the simulation. Our first version failed it by 13% for 20 players: the exact formula left out meetings with oneself, the simulation included them. The second trap is numerical. A general linear solver loses all digits when the times exceed about $10^{15}$; the recursion in `delay.exact_lifetime` adds and multiplies positive numbers only and stays accurate.
 
 **A rough explanation.** If the shares were normally distributed with variance $V$, the probability of a deviation of $\frac12$, the loss of a strategy, would be proportional to $e^{-1/(8V)}$. This suggests a lifetime that grows like $e^{cN}$ with
 
@@ -168,15 +170,15 @@ $$
 | $\tau/\tau_c$ | 0 | 0.25 | 0.5 | 0.75 | 1 |
 |---|---|---|---|---|---|
 | estimate $c$ | 0.250 | 0.167 | 0.104 | 0.050 | 0 |
-| fitted growth rate | 0.235 | 0.181 | 0.133 | 0.093 | 0.054 |
+| fitted growth rate | 0.242 | 0.187 | 0.139 | 0.094 | 0.054 |
 
-The estimate gives the right order for short delays and the correct trend. It fails near $\tau_c$: large excursions are limited by the curvature of the dynamics, which the linear theory does not contain. At $\tau=\tau_c$ the lifetime still grows exponentially, only four times more slowly than without delay.
+The estimate is good without delay and gives the correct trend. It fails near $\tau_c$: large excursions are limited by the curvature of the dynamics, which the linear theory does not contain. At $\tau=\tau_c$ the lifetime still grows exponentially, with a rate more than four times smaller than without delay.
 
-Beyond $\tau_c$ the population visits the danger zone in every period. At $1.5\tau_c$ the cycle leaves only 5.5% cooperators or defectors at its turning points, two players out of 40. The lifetime of 160 players is 199 sweeps, about five periods, against $10^{15}$ sweeps with fresh information.
+Beyond $\tau_c$ the population visits the danger zone in every period. At $1.5\tau_c$ the cycle leaves only 5.5% cooperators or defectors at its turning points, two players out of 40. The lifetime of 160 players is 199 sweeps, about five periods, against $10^{17}$ sweeps with fresh information.
 
 ## 4.6 What we may conclude
 
-- **A stable equilibrium of an infinite population can be a short episode in a finite one if information is old.** The critical delay is not the point where trouble begins. At half of $\tau_c$, where the theory of infinite populations reports perfect stability, 40 players lose coexistence 22 times faster than without delay.
+- **A stable equilibrium of an infinite population can be a short episode in a finite one if information is old.** The critical delay is not the point where trouble begins. At half of $\tau_c$, where the theory of infinite populations reports perfect stability, 40 players lose coexistence 30 times faster than without delay.
 - **Growing fluctuations are a warning signal.** They announce the oscillation, and they can be measured without knowing the delay or the payoffs.
 - **Exploration protects twice.** It postpones the oscillation, and it brings lost strategies back.
 
@@ -190,7 +192,7 @@ Beyond $\tau_c$ the population visits the danger zone in every period. At $1.5\t
 
 - Delay multiplies the variance of the shares by $(1+\sin a\tau)/\cos a\tau$. The factor diverges at the critical delay.
 - Beyond the critical delay the symmetric game oscillates with a period of four delays. The cycle follows from a planar system with a conserved quantity.
-- The lifetime of coexistence grows exponentially with $N$, but with a rate that falls from $0.235$ without delay to $0.054$ at the critical delay.
+- The lifetime of coexistence grows exponentially with $N$, but with a rate that falls from $0.24$ without delay to $0.054$ at the critical delay.
 - A state that is stable in an infinite population can be short-lived in a small one.
 
 **Code.** `delay.feedback`, `delay.critical_delay`, `delay.noise_gain`, `delay.predicted_variance`, `delay.cycle`, `delay.population`, `delay.lifetimes` in `src/projects/`. **Tests.** The critical delay, the limits of the variance formula, the formula against simulation, the cycle inserted into the delay equation, and the order of the lifetimes.

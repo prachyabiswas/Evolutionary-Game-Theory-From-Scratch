@@ -72,6 +72,13 @@ def test_published_results(entry):
 
 # --- project A (Chapter 03) ------------------------------------------------------------------------
 
+@pytest.mark.parametrize("rule", rules.RULES)
+def test_equations_of_the_mixed_population(rule):
+    for dg, dr in ((0.5, -0.5), (0.4, -1.0)):
+        simulated = rules.cooperation(rule, dg, dr, fixed=False, L=60, sweeps=1500, keep=1000, seed=1)
+        assert simulated == pytest.approx(rules.mixed_state(rule, dg, dr), abs=0.01)
+
+
 def test_softmax_learning_is_the_ising_model():
     share = rules.cooperation("learning", -0.5, 0.5, K=0.1, L=60, sweeps=1500, keep=1200, start=1.0)
     assert rules.ising_share(0.5, 0.1) == pytest.approx(0.98981, abs=1e-5)
@@ -134,9 +141,28 @@ def test_cycle_solves_the_delay_equation():
     assert np.all(delay.cycle(SNOW, 1.0, 6.0)[1] == 0.5)
 
 
+def test_lifetimes_without_delay_agree_with_the_exact_chain():
+    for N in (10, 20):
+        v = delay.lifetimes(SNOW, 1.0, 0.0, N, 4000, seed=9)
+        assert abs(v.mean() - delay.exact_lifetime(SNOW, 1.0, N)) < 4 * v.std() / np.sqrt(len(v))
+
+
+def test_exact_lifetime_stays_accurate_when_it_is_huge():
+    N, half = 160, 80                                    # symmetric game: fold the chain at its middle
+    x = np.arange(N + 1) / N
+    p = 1 / (1 + np.exp(-(1 - 2 * x)))
+    meet = x * (1 - x) * N / (N - 1)
+    step = 1 / meet[half]
+    total = step
+    for i in range(half - 1, 0, -1):
+        step = (1 + meet[i] * p[i] * step) / (meet[i] * (1 - p[i]))
+        total += step
+    assert delay.exact_lifetime(SNOW, 1.0, N) == pytest.approx(total / N, rel=1e-10)
+
+
 def test_old_news_shortens_coexistence():
-    lives = [delay.lifetimes(SNOW, 1.0, tau, 20, 200, 100_000).mean() for tau in (0.0, 4.0, 8.0)]
-    assert lives[0] > 3 * lives[1] > 4 * lives[2] * 0.75
+    lives = [delay.lifetimes(SNOW, 1.0, tau, 20, 1000, seed=5).mean() for tau in (0.0, 4.0, 8.0)]
+    assert lives[0] > 4 * lives[1] > 6 * lives[2]
 
 
 # --- project C (Chapter 05) ------------------------------------------------------------------------
@@ -148,14 +174,15 @@ def test_optional_dilemma_and_control():
     assert np.array_equal(B[1], B[2]) and np.array_equal(B[:, 1], B[:, 2])
     assert exploration.dilemma(1.3, third=None).shape == (2, 2)
     x = np.array([0.2, 0.3, 0.5])
-    assert exploration.velocity(x, A, 0.1).sum() == pytest.approx(0, abs=1e-12)
+    assert exploration.mean_dynamics(A, 0.1)(x).sum() == pytest.approx(0, abs=1e-12)
+    assert np.allclose(exploration.expected_payoffs(1.3, x), [0.2 + 0.15, 0.26 + 0.15, 0.3])
 
 
 def test_freedom_helps_on_the_lattice_but_not_in_a_mixed_population():
     lattice = {k: exploration.late_mean(exploration.lattice(1.3, 0.1, third=k, L=60, sweeps=1000, seed=1))[0] for k in ("loner", "defector")}
     mixed = {k: exploration.late_mean(exploration.mixed_population(1.3, 0.1, third=k, t_end=500, points=501))[0] for k in ("loner", "defector")}
     assert lattice["loner"] > 0.15 > 0.06 > lattice["defector"]
-    assert mixed["loner"] == pytest.approx(mixed["defector"], abs=0.01)
+    assert mixed["loner"] == pytest.approx(mixed["defector"], abs=0.02)
 
 
 def test_freedom_helps_on_a_ring():

@@ -4,7 +4,7 @@ Usage (from the module folder):
     python scripts/make_figures.py            # all figures (about one minute with the stored simulations)
     python scripts/make_figures.py fig03      # only figures whose name contains "fig03"
 
-Long simulations are stored in ``data/``. Delete a file there to run it again (about 45 minutes for all).
+Long simulations are stored in ``data/``. Delete a file there to run it again (about one hour for all).
 """
 
 from __future__ import annotations
@@ -23,7 +23,6 @@ import numpy as np  # noqa: E402
 
 from egtplot import (  # noqa: E402
     BLUE, GREEN, GREY, ORANGE, PURPLE, SKY, VERMILION, apply_style, cached, panel_letter, run, save)
-from finite.chains import fermi_process  # noqa: E402
 from foundations.games import Game2x2  # noqa: E402
 from projects import delay, exploration, rules, stats  # noqa: E402
 from spatial import networks, simulate  # noqa: E402
@@ -261,16 +260,19 @@ def fig04_delay():
     numbers = np.array([10, 14, 20, 28, 40, 56, 80, 112, 160])
 
     def lives():
-        out = np.full((len(fractions), len(numbers)), np.nan)
+        out, error = np.full((2, len(fractions), len(numbers)), np.nan)
         for i, f in enumerate(fractions):
             for j, N in enumerate(numbers):
                 if f == 0:
-                    out[i, j] = _exact_life(int(N), beta)
+                    out[i, j], error[i, j] = delay.exact_lifetime(SNOW, beta, int(N)), 0
                     continue
-                out[i, j] = delay.lifetimes(SNOW, beta, float(f * limit), int(N), 200, 400_000, seed=1000 * i + j).mean()
+                task = (SNOW, beta, float(f * limit), int(N))
+                pilot = delay.lifetimes(*task, 50, seed=100 * (9 * i + j)).mean()
+                v = delay.lifetimes(*task, 4000 if pilot < 3000 else 400, seed=10_000 * (9 * i + j + 1))
+                out[i, j], error[i, j] = v.mean(), v.std(ddof=1) / np.sqrt(len(v))
                 if out[i, j] > 40_000:
                     break
-        return {"life": out}
+        return {"life": out, "error": error}
 
     life = cached(DATA, "delay_lifetimes", lives)["life"]
     ax = axes[1, 1]
@@ -282,14 +284,6 @@ def fig04_delay():
     ax.legend(loc="upper right", fontsize=8, ncol=3, columnspacing=1, handlelength=1.4)
     panel_letter(ax, "d")
     save(fig, OUT, "fig04_delay")
-
-
-def _exact_life(N: int, beta: float) -> float:
-    """Mean time to absorption (sweeps) from the middle without delay, from the exact chain."""
-    plus, minus = fermi_process(SNOW.matrix(), N, beta)
-    up, down = np.asarray(plus)[1:N], np.asarray(minus)[1:N]
-    M = np.diag(up + down) - np.diag(up[:-1], 1) - np.diag(down[1:], -1)
-    return float(np.linalg.solve(M, np.ones(N - 1))[N // 2 - 1] / N)
 
 
 # ----------------------------------------------------------------------
@@ -310,8 +304,8 @@ def fig05_exploration():
         return {"pay": np.array([[[exploration.welfare(float(b), mu, seed=s) for s in range(1, 7)] for b in bs] for mu in shown])}
 
     def mixed():
-        return {name: np.array([[exploration.late_mean(exploration.mixed_population(float(b), float(mu), third=third)) for b in bs] for mu in mus])
-                for name, third in zip(("voluntary", "control", "two"), kinds)}
+        return {name: np.array([[exploration.late_mean(exploration.mixed_population(float(b), float(mu), third=third, t_end=4000 + 3 / mu))
+                                 for b in bs] for mu in mus]) for name, third in zip(("voluntary", "control", "two"), kinds)}
 
     grid, mix, pays = (cached(DATA, name, f) for name, f in
                        (("exploration_lattice", scan), ("exploration_mixed", mixed), ("exploration_payoff", pay)))

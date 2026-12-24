@@ -137,6 +137,34 @@ def population(game: Game2x2, beta: float, tau: float, N: int, sweeps: int, mu: 
     return path, (t / N if t > 0 else float("inf"))
 
 
-def lifetimes(game: Game2x2, beta: float, tau: float, N: int, runs: int, limit: int, seed: int = 0) -> np.ndarray:
-    """Times until one strategy is lost in independent runs without mutation, cut at ``limit`` sweeps."""
-    return np.array([min(limit, population(game, beta, tau, N, limit, seed=seed + r)[1]) for r in range(runs)])
+def lifetimes(game: Game2x2, beta: float, tau: float, N: int, runs: int, limit: int = 10**8, seed: int = 0) -> np.ndarray:
+    """Sweeps until one strategy is lost, in independent runs without mutation, cut at ``limit`` sweeps."""
+    start, lag, updates = int(round(game.interior_equilibrium() * N)), int(round(tau * N)), limit * N
+    out = np.empty(runs)
+    for r in range(runs):
+        t = _run(game.R, game.S, game.T, game.P, beta, 0.0, N, lag, updates, updates, start, seed + r)[1]
+        out[r] = t / N if t > 0 else limit
+    return out
+
+
+def exact_lifetime(game: Game2x2, beta: float, N: int) -> float:
+    """Mean time (sweeps) until one strategy is lost without delay, from the exact birth-death chain.
+
+    The mean times obey t_i = a_i + (1 - c_i) t_{i+1}. The recursion for a_i and c_i contains only sums and
+    products of positive numbers; a general linear solver loses all digits when the times exceed 1e15.
+    """
+    i = np.arange(1, N)
+    x = i / N
+    p = 1 / (1 + np.exp(-beta * ((game.R - game.T) * x + (game.S - game.P) * (1 - x))))
+    meet = x * (N - i) / (N - 1)
+    a, c, steps = 0.0, 1.0, []
+    for up, down in zip(meet * p, meet * (1 - p)):
+        total = up + down * c
+        a, c = (1 + down * a) / total, down * c / total
+        steps.append((a, up / total))
+    t = 0.0
+    times = np.empty(N - 1)
+    for k in range(N - 2, -1, -1):
+        t = steps[k][0] + steps[k][1] * t
+        times[k] = t
+    return float(times[int(round(game.interior_equilibrium() * N)) - 1] / N)

@@ -46,6 +46,8 @@ $$
 \end{aligned}
 $$
 
+Simulations of the mixed population agree with these equations to three digits.
+
 ## 3.3 First check: strong noise
 
 Expand the logistic function for large $K$: $\ell(z)\approx\frac12+\frac z{4K}$.

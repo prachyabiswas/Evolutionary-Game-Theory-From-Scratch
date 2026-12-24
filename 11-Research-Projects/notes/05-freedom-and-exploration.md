@@ -19,10 +19,10 @@
 | Item | Choice |
 |---|---|
 | Game | $R=1$, $T=b$, $S=P=0$; if one of two players is a loner, both receive $\sigma=0.3$ |
-| Payoff | sum over four neighbours on a $100\times100$ lattice |
+| Payoff | sum over four co-players: the neighbours on a $100\times100$ lattice |
 | Update | with probability $1-\mu$ copy a random neighbour (Fermi rule, $K=0.1$), with probability $\mu$ take one of the strategies at random |
 | Runs | 2500 sweeps, average over the last 30%, two runs per point |
-| Mixed population | mean dynamics of the same rule, integrated until the shares are constant |
+| Mixed population | the same rule; the four co-players and the role model are drawn anew for every update; equations for an infinite population, integrated until the shares are constant |
 
 What should the voluntary game be compared with? The obvious choice is the same game without loners. But exploration supplies cooperators: one third of all random choices with three strategies, one half with two. Even without any payoffs the two games would contain different shares of cooperators.
 
@@ -42,9 +42,9 @@ Three differences tell the story.
 - $\pi_L-\pi_D=\sigma(x+y)-bx$: loners beat defectors as soon as less than the fraction $\sigma/b$ of the participants cooperate.
 - $\pi_L-\pi_C=\sigma(x+y)-x$: a cooperator needs a share of cooperators above $\sigma$ among the participants to beat a loner. A single cooperator among loners meets nobody who plays, and has no advantage.
 
-So the share of cooperators among the participants falls, then the loners take over, and nothing brings cooperators back. For $b=1.3$ and nearly equal shares at the start, 95% of the population are loners after 10 sweeps and 99.9% after 200.
+So the share of cooperators among the participants falls, then the loners take over, and nothing brings cooperators back. For $b=1.3$ and nearly equal shares at the start, loners make up 87% of the population after 20 sweeps and 99.6% after 100.
 
-Exploration restores the missing strategies, but only at the rate at which it supplies them. Voluntary game and fair control give nearly the same share of cooperators for $b\ge1.1$: the difference never exceeds $0.015$. **In a mixed population the freedom not to play is worth nothing here.** (In *groups* with a multiplication factor above 2 it is worth something, because there two cooperators who find each other in an otherwise empty group do well; Module 09, Section 4.2.)
+Exploration brings the missing strategies back. In the voluntary game with $b=1.3$ the share of cooperators grows from 2% at $\mu=10^{-4}$ to 8% at $\mu=0.01$ and 29% at $\mu=0.3$. But the fair control shows nearly the same growth: for $b\ge1.1$ the gain from freedom is at most $0.02$ up to $\mu=0.03$, and it reaches $0.08$ only at the smallest temptation and the highest rate. **In a mixed population the freedom not to play is worth almost nothing here.** (In *groups* with a multiplication factor above 2 it is worth something, because there two cooperators who find each other in an otherwise empty group do well; Module 09, Section 4.2.)
 
 ## 5.4 The lattice
 
@@ -71,9 +71,11 @@ On the lattice the picture is reversed (Figure 5a). For $\mu=0.001$ cooperators 
 
 Frequent exploration also *creates* cooperators, which is why the voluntary curve rises again at the end. An increase of cooperation with $\mu$ is not evidence for a mechanism. It has to be compared with the control.
 
+Figure 5b contains a surprise. In the compulsory game the lattice does not help the cooperators supplied by exploration, it harms them: at $\mu=0.1$ they hold 3.7% on the lattice, but 16% in the mixed population. A lone cooperator among fixed defectors never has a lucky draw.
+
 ## 5.5 Together or side by side?
 
-At $b=1.3$ and $\mu=0.01$ the lattice alone gives no cooperation, freedom alone gives none beyond the supply, and both together give 28%. The two mechanisms need each other.
+At $b=1.3$ and $\mu=0.01$ the lattice alone gives no cooperation, freedom alone adds one percentage point to the supply, and both together give 28%. The two mechanisms need each other.
 
 This looks like the opposite of what Jeong et al. (2014) report. The studies are not directly comparable. They consider rare mutations, so that the population is uniform most of the time, and ask for which costs cooperators are more common than defectors. We measure the share of cooperators while all strategies are present. Two checks narrow the difference down.
 
@@ -89,10 +91,10 @@ This looks like the opposite of what Jeong et al. (2014) report. The studies are
 
 | Noise $K$ | 0.1 | 0.3 | 1 | 3 | 10 |
 |---|---|---|---|---|---|
-| $\mu=0.01$ | 0.28 | 0.25 | 0.20 | 0.17 | 0.15 |
-| $\mu=0.1$ | 0.17 | 0.14 | 0.09 | 0.06 | 0.02 |
+| $\mu=0.01$ | 0.27 | 0.26 | 0.21 | 0.17 | 0.15 |
+| $\mu=0.1$ | 0.15 | 0.14 | 0.09 | 0.06 | 0.02 |
 
-(Both tables: one run for each entry.) The synergy shrinks when payoffs matter less, compared with noise and exploration, but it does not vanish quickly. The remaining candidates are the coexistence of all three strategies, which needs a large population with a steady supply, and the different quantity that is measured. A direct comparison would let the population size and the mutation rate go down together.
+(Both tables: one run on the lattice for each entry.) The synergy shrinks when payoffs matter less, compared with noise and exploration, but it does not vanish quickly. The remaining candidates are the coexistence of all three strategies, which needs a large population with a steady supply, and the different quantity that is measured. A direct comparison would let the population size and the mutation rate go down together.
 
 ## 5.6 What the population earns
 
@@ -117,7 +119,7 @@ A higher income of the population is not visible in the share of cooperators alo
 ## 5.7 What we may conclude
 
 - For this game and lattice, voluntary participation supports cooperation up to exploration rates of 10% and more. The effect does not depend on perfectly imitating players.
-- In a mixed population the same freedom is worthless for pairwise games. Structure and freedom work together, more strongly the more payoffs matter.
+- In a mixed population the same freedom is worth almost nothing for pairwise games. Structure and freedom work together, more strongly the more payoffs matter.
 - The choice of the control changed one of our conclusions.
 
 **Known and new.** Coexistence on the lattice without exploration is the result of Szabó & Hauert. We did not find the scan of exploration for the pairwise game with a control of equal supply; the group game with rare mutation was studied by Shen et al. As in Study B, a thorough search has to come before a claim.
@@ -128,9 +130,9 @@ A higher income of the population is not visible in the share of cooperators alo
 
 ## Key takeaways
 
-- Without structure, optional pairwise dilemmas end with loners; exploration only refills what it supplies itself.
+- Without structure, optional pairwise dilemmas end with loners. Exploration brings cooperators back, but it does so with or without the freedom to stay away.
 - On a lattice freedom keeps cooperators alive, and half of this gain survives when every tenth decision is random.
 - Comparing games with different numbers of strategies under exploration mixes two effects. A control with a duplicated strategy separates them.
 - The lattice population earns more than the income of loners, for all temptations that we tested.
 
-**Code.** `exploration.dilemma`, `exploration.lattice`, `exploration.mixed_population`, `exploration.welfare` in `src/projects/`. **Tests.** The payoff matrix of game and control, the gain on the lattice and its absence in the mixed population, and the victory of loners without exploration.
+**Code.** `exploration.dilemma`, `exploration.lattice`, `exploration.expected_payoffs`, `exploration.mean_dynamics`, `exploration.mixed_population`, `exploration.welfare` in `src/projects/`. **Tests.** The payoff matrix of game and control, the gain on the lattice and on a ring, its absence in the mixed population, and the victory of loners without exploration.
