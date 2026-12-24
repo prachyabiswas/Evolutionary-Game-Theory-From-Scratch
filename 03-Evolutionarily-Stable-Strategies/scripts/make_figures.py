@@ -90,7 +90,7 @@ def fig02_contests():
     rest_point(ax, [2 / 3, 1 / 3, 0], False)
     rest_point(ax, [1, 0, 0], False)
     rest_point(ax, [0, 1, 0], False)
-    ax.set_title("Ownership settles the contest")
+    ax.set_title("Ownership settles the contest", pad=14)
     panel_letter(ax, "a", dx=-0.1)
 
     ax = axes[1]
