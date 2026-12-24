@@ -37,7 +37,7 @@ The direction agrees with intuition and with experiments: people are drawn to th
 
 ![Logit equilibria and level-k reasoning](../figures/fig04_bounded_rationality.png)
 
-**Figure 4.** (a) Logit equilibria of the asymmetric Matching Pennies game, from uniform play at $\lambda = 0$ to the Nash equilibrium (star). (b) The guessing game: the largest guess that survives $k$ rounds of elimination, and the guess of a level-$k$ player who starts from $50$.
+**Figure 4.** (a) Logit equilibria of the asymmetric Matching Pennies game, from uniform play at $\lambda = 0$ to the Nash equilibrium (star). (b) The guessing game: the largest guess that survives $k$ rounds of elimination, and the guess of a player of level $k$ who starts from $50$.
 
 ## 7.3 Preferences beyond one's own payoff
 

@@ -25,7 +25,7 @@ Every module pairs the mathematics, derived step by step, with Python simulation
 | 02 | [Classical Game Theory](02-Classical-Game-Theory) | Payoff matrices, dominance, Nash equilibrium, dilemma strengths, social dilemmas, repeated games, bounded rationality | Complete |
 | 03 | [Evolutionarily Stable Strategies](03-Evolutionarily-Stable-Strategies) | ESS conditions, invasion barriers, Hawk-Dove, war of attrition, finding every ESS, adaptive dynamics and branching | Complete |
 | 04 | [Replicator Dynamics](04-Replicator-Dynamics) | Four derivations, folk theorem, all 2x2 games in closed form, Rock-Paper-Scissors, two populations, critical delay for any number of strategies | Complete |
-| 05 | Strategy Update Rules | Imitation dynamics, pairwise Fermi rule, aspiration dynamics, best-response dynamics | Planned |
+| 05 | [Strategy Update Rules](05-Strategy-Update-Rules) | Revision protocols, imitation, Fermi rule, aspiration, best response, logit, Smith and BNN dynamics, choosing a rule | Complete |
 | 06 | Finite Populations | Moran process, fixation probability, stochastic evolutionary dynamics | Planned |
 | 07 | Social Dilemmas and Reciprocity | Five rules for cooperation, equivalent payoff matrices, dilemma strength, social efficiency deficit | Planned |
 | 08 | Evolutionary Graph Theory and Spatial Games | Games on lattices and networks, network reciprocity, multi-agent simulation | Planned |
