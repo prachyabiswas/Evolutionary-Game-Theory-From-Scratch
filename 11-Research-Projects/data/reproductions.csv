@@ -1,0 +1,33 @@
+source,short,claim,published_value,our_value,tolerance,agrees,kind,note
+paper 3,cyclic competition with mutation,"critical mutation rate of cyclic competition, p = q = 1",0.041666666666666664,0.04166666666647395,0.001,True,exact,
+paper 50,"Stag Hunt, one state left","copying accuracy below which only one state is left, Stag Hunt",0.8660254037844386,0.866025403784434,0.0001,True,exact,
+paper 50,"Stag Hunt, mixed state",copying accuracy at which the mixed state changes stability,0.875,0.875,0.0001,True,exact,
+paper 39,"aspiration, threshold game","critical multiplier under aspiration, threshold game, d = 10, m = 5",2.889,2.8894690033547716,0.005,True,exact,"published condition against our exact chain, N = 100"
+Taylor et al. 2004,one-third law,one-third law: advantage of A in a coordination game at x* = 1/3,0.3333333333333333,0.3331591739762854,0.01,True,exact,"exact fixation probability, N = 2000"
+paper 11,"deficit, greed 0.3","social efficiency deficit, Chicken with greed 0.3",0.35,0.35,0.001,True,exact,
+paper 11,"deficit, greed 0.8","social efficiency deficit, Chicken with greed 0.8",0.15625,0.1562500000000001,0.001,True,exact,
+paper 23,zero-determinant relation,error of the payoff relation enforced by a ZD strategy,0.0,1.9984014443252818e-14,1e-09,True,exact,
+paper 25,"stochastic game, WSLS","benefit at which WSLS resists all deviations, b2 = 1.2, c = 1",1.6,1.599908447265625,0.002,True,exact,
+Ohtsuki & Iwasa 2004,leading eight,number of successful norm and rule pairs among 4096,8,8.0,0.0,True,exact,
+paper 18,cube,"critical b/c on the cube, 8 nodes with 3 neighbours",9.0,9.000899992701946,0.002,True,exact,formula against exact chain
+paper 13,cube with mutation,critical b/c on the cube with mutation 0.1,10.0,10.00099993568071,0.001,True,exact,published theory against exact chain
+paper 19,game transitions,"critical benefit with game transitions, k = 100, difference 1",50.5,50.5,1e-06,True,exact,
+paper 20,rich club,"critical b/c of fixed goods on a rich club, m = 2, large n",24.0,24.40944555115394,0.02,True,exact,n = 800
+paper 21,one ring,critical b/c on one ring of ten,2.6666666666666665,2.6666666666666643,1e-06,True,exact,
+paper 21,two coupled rings,the same ring coupled to a second one with b2 = 10,1.74,1.7445908354378856,0.005,True,exact,
+paper 22,one-way network,"critical b/c on one-way networks, k = 6, downstream",5.0,5.449489742783178,0.02,False,exact,published by pair approximation; our exact limit for large graphs is higher
+Nowak & May 1992,chaotic lattice,share of cooperators in the chaotic regime,0.318,0.31599503311258276,0.02,True,simulation,
+Szabó & Tőke 1998,"lattice, critical temptation","critical temptation on the square lattice, K = 0.1",1.0358,1.034,0.005,True,stored,middle of the interval between survival and extinction in our scan
+paper 29,collective risk,"largest possible cost-to-risk ratio, N = 6, M = 3",0.3456,0.34559960976606563,0.001,True,exact,
+paper 28,antisocial punishment,"time share of the most frequent strategy (C-NPN), 24 strategies",0.221,0.220232116673272,0.02,True,exact,selection strength is not stated in the paper; 0.7 reproduces the figure
+paper 30,small penalties,"smallest penalty that ends free riding when nobody has to play, r = 3, n = 5",0.2,0.19809570312499997,0.05,True,exact,full cooperation in the small-mutation chain
+paper 5,"lattice, groups of five","synergy factor at which cooperators survive on the lattice, groups of five, K = 0.5",3.74,3.7296875,0.02,True,simulation,60 x 60 sites; the published value comes from much larger systems
+paper 34,unequal partners,best ratio of endowments for productivities 1.9 and 1.3,2.19,2.1884882728189865,0.005,True,exact,"published condition, minimised numerically"
+paper 40,critical temperature,critical temperature of the Battle of the Sexes,0.729,0.7287654777846894,0.001,True,exact,
+paper 45,"confidence, AlphaGo table","confidence for the AlphaGo table with 63, 65 and 133 games",0.78,0.783873273278639,0.01,True,exact,
+paper 45,"sample size, poker table",games per entry needed for the poker table,886000,886255.0,0.001,True,exact,
+paper 47,"Q-learners, time to rest",steps until Q-learners rest in two-state Matching Pennies,600,590.0,0.05,True,exact,
+paper 47,periodic orbit of learners,points of the periodic orbit at the high learning rate,4,4.0,0.0,True,exact,
+Barfuss & Meylahn 2023,WSLS without noise,share of WSLS learned without sampling noise (published: at most 40 to 50%),0.45,0.42,0.15,True,simulation,"250 random starts, learning rate 0.1, exploration 0.03"
+Barfuss & Meylahn 2023,WSLS with noise,share of WSLS learned with 4096 rounds per update (published: over 80%),0.9,0.98,0.12,True,stored,
+Guo et al. 2023,"bots, Snowdrift","defecting bots per person that make all cooperate, Snowdrift",0.4,0.3997855553134864,0.001,True,exact,
