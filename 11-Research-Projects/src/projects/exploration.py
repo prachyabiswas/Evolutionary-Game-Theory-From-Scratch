@@ -46,11 +46,12 @@ def mixed_population(b: float, mu: float, sigma: float = 0.3, K: float = 0.1, th
 
 
 def lattice(b: float, mu: float, sigma: float = 0.3, K: float = 0.1, third: str | None = "loner", L: int = 100,
-            sweeps: int = 3000, seed: int = 0) -> np.ndarray:
-    """Shares after every sweep on a square lattice, from a random initial state."""
+            sweeps: int = 3000, seed: int = 0, graph=None) -> np.ndarray:
+    """Shares after every sweep from a random initial state, on an L x L lattice or on any ``graph`` (neighbour lists)."""
     A = dilemma(b, sigma, third)
-    start = np.random.default_rng(seed).integers(0, len(A), L * L)
-    return simulate.imitation(networks.square_lattice(L), A, start, K=K, sweeps=sweeps, mutation=mu, seed=seed)[0]
+    graph = networks.square_lattice(L) if graph is None else graph
+    start = np.random.default_rng(seed).integers(0, len(A), len(graph[0]) - 1)
+    return simulate.imitation(graph, A, start, K=K, sweeps=sweeps, mutation=mu, seed=seed)[0]
 
 
 def welfare(b: float, mu: float, sigma: float = 0.3, K: float = 0.1, third: str | None = "loner", L: int = 100,

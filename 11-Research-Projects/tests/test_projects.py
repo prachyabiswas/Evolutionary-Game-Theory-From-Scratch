@@ -158,5 +158,12 @@ def test_freedom_helps_on_the_lattice_but_not_in_a_mixed_population():
     assert mixed["loner"] == pytest.approx(mixed["defector"], abs=0.01)
 
 
+def test_freedom_helps_on_a_ring():
+    N = 3000
+    ring = (np.arange(0, 2 * N + 1, 2), np.array([[(i + 1) % N, (i - 1) % N] for i in range(N)]).ravel())
+    share = {k: exploration.late_mean(exploration.lattice(1.3, 0.01, third=k, graph=ring, sweeps=1500, seed=1))[0] for k in ("loner", "defector")}
+    assert share["loner"] > 0.2 > 0.02 > share["defector"]
+
+
 def test_mixed_population_without_exploration_ends_with_loners():
     assert exploration.mixed_population(1.3, 0.0)[-1, 2] > 0.99
