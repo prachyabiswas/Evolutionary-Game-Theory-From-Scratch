@@ -57,6 +57,20 @@ def save(fig, folder, name: str) -> pathlib.Path:
     return path
 
 
+def cached(folder, name: str, compute) -> dict:
+    """Result of a long simulation: read ``folder/name.npz`` or run ``compute()`` once and store it.
+
+    ``compute`` returns a dictionary of arrays. Delete the file to repeat the simulation.
+    """
+    path = pathlib.Path(folder) / f"{name}.npz"
+    if not path.exists():
+        path.parent.mkdir(exist_ok=True)
+        np.savez_compressed(path, **compute())
+        print("computed", path)
+    with np.load(path) as stored:
+        return {key: stored[key] for key in stored.files}
+
+
 def run(figures, argv=None) -> None:
     """Draw every function in ``figures``, or only those whose name contains a given word."""
     wanted = sys.argv[1:] if argv is None else argv
