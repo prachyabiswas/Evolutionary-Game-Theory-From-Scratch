@@ -1,3 +1,4 @@
+
 # 03 Evolutionarily Stable Strategies
 
 The shift from rational players to populations, and the stability concept that replaces Nash equilibrium. This module defines evolutionary stability in three equivalent ways, turns it into an exact test that a computer can run, applies it to animal contests, and extends it to strategies that vary continuously.
