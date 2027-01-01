@@ -1,5 +1,6 @@
 # 04 Replicator Dynamics
 
+
 The central equation of evolutionary game theory: *a strategy grows at a rate equal to its advantage over the average*. This module derives it in four ways, connects it with equilibrium concepts, solves all two-strategy games in closed form, and follows it into cycles, two-population games and delayed feedback.
 
 ![Six phase portraits on the simplex](figures/fig02_portraits.png)
