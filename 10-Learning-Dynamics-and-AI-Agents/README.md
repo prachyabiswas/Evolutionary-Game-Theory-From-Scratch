@@ -1,5 +1,6 @@
 # 10 Learning Dynamics and AI Agents
 
+
 What happens when individuals do not inherit or imitate strategies but learn them? This module derives the dynamics behind the standard learning algorithms, follows agents into environments that change with their actions, mixes machines with people, and ends with methods to measure agents that nobody can write down as a matrix.
 
 ![Learners in social dilemmas](figures/fig05_dilemmas.png)
