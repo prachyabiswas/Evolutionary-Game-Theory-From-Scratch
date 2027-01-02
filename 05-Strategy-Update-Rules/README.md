@@ -1,5 +1,6 @@
 # 05 Strategy Update Rules
 
+
 A payoff matrix says what people earn, not what they do about it. This module makes the second half of the model explicit. It describes individual behaviour by revision protocols, derives the population dynamics of every common rule, and shows which conclusions depend on the rule.
 
 ![One game under six update rules](figures/fig02_same_game.png)
