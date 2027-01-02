@@ -1,5 +1,6 @@
 # 06 Finite Populations
 
+
 Real populations are finite, and in finite populations chance plays a role alongside selection. This module replaces the question "which strategy is stable?" by "how likely is a strategy to take over, how long does it take, and how much time does the population spend with it?"
 
 ![Evolutionary cycles of cooperation and defection](figures/fig04_cycle.png)
