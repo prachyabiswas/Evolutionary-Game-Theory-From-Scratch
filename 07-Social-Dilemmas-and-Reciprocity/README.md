@@ -1,5 +1,6 @@
 # 07 Social Dilemmas and Reciprocity
 
+
 Why does cooperation survive, and how strong is a social dilemma? This module derives the five classical mechanisms from one condition, turns each of them into a map of the plane of greed and fear, explains the universal scaling of dilemma strength, and follows reciprocity from repeated games through changing environments to social norms.
 
 ![Each mechanism transforms the plane of dilemma strengths](figures/fig01_maps.png)
